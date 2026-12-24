@@ -1,0 +1,9 @@
+# GitHub Pages: files that stay in the repo but are not put on the site
+exclude:
+  - backend
+  - build.py
+  - emilee-chen.html
+  - parked-compowder.js
+  - README.md
+  - CLAUDE.md
+  - reference

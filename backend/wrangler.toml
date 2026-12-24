@@ -1,0 +1,20 @@
+name = "ohmie-ideas"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+# only the main address, no extra public preview addresses
+workers_dev = true
+preview_urls = false
+
+[vars]
+# the only sites whose pages may use this
+SITES = "https://emchen06.github.io http://localhost:8000 http://127.0.0.1:8000"
+# hours before the same visitor can send another idea
+WAIT_HOURS = "3"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ohmie-ideas"
+# An id is not a secret: it only works with a signed-in Cloudflare account.
+database_id = "63ce1a4c-f0bf-48dc-92b2-950cac03922c"
+
+# ADMIN_KEY is a secret. Never write it here: use `npx wrangler secret put ADMIN_KEY`.

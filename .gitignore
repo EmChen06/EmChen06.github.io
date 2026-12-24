@@ -1,2 +1,5 @@
 CLAUDE.md
 reference/
+backend/.wrangler/
+backend/.dev.vars
+node_modules/

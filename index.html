@@ -247,6 +247,7 @@ h1,.name{font-weight:800;letter-spacing:-.045em}h1{line-height:1.08}.name i{font
 .ideas label{display:block;font-weight:600;margin:0 0 4px}.ideas label+*{margin-bottom:16px}
 .ideas input,.ideas textarea{width:100%;font:var(--t3)/var(--lh) var(--body);color:var(--ink);background:#fff;border:2px solid var(--metal);border-radius:var(--r1);padding:12px;min-height:48px;resize:vertical;display:block}
 .ideas .small{margin-top:12px;min-height:3em}
+.ideas :disabled{background:var(--lilac);border-color:var(--haze);color:var(--soft);cursor:not-allowed;resize:none}.ideas .tact:disabled{background:var(--haze);transform:none}
 /* three pieces with a seam between them: power rail, terminal strip with the centre channel, power rail */
 .bb{--gap:44px;position:relative;display:grid;gap:4px;background:var(--metal);border-radius:var(--r1);box-shadow:0 0 0 1.5px var(--haze),0 6px 0 var(--haze)}
 .bb::before,.bb::after{content:"";box-sizing:border-box;height:54px;padding:10px 14px 10px 32px;background:linear-gradient(var(--purple),var(--purple)) 32px 5px/calc(100% - 46px) 2.5px no-repeat,linear-gradient(var(--navy),var(--navy)) 32px 46px/calc(100% - 46px) 2.5px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='34' viewBox='0 2 12 40' stroke-width='2.5' fill='none'%3E%3Cpath d='M1 11h10M6 6v10' stroke='%236a3de8'/%3E%3Cpath d='M1 33h10' stroke='%23161a52'/%3E%3C/svg%3E") 11px 10px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 44' fill='%23a39cc9'%3E%3Crect x='8' y='8' width='6' height='6' rx='1.5'/%3E%3Crect x='8' y='30' width='6' height='6' rx='1.5'/%3E%3Crect x='30' y='8' width='6' height='6' rx='1.5'/%3E%3Crect x='30' y='30' width='6' height='6' rx='1.5'/%3E%3Crect x='52' y='8' width='6' height='6' rx='1.5'/%3E%3Crect x='52' y='30' width='6' height='6' rx='1.5'/%3E%3Crect x='74' y='8' width='6' height='6' rx='1.5'/%3E%3Crect x='74' y='30' width='6' height='6' rx='1.5'/%3E%3Crect x='96' y='8' width='6' height='6' rx='1.5'/%3E%3Crect x='96' y='30' width='6' height='6' rx='1.5'/%3E%3C/svg%3E") 0 0/102px 34px round no-repeat content-box,#fff}
@@ -255,9 +256,12 @@ h1,.name{font-weight:800;letter-spacing:-.045em}h1{line-height:1.08}.name i{font
 .note{position:relative;background:var(--lilac);padding:24px 12px 8px;min-height:124px;display:flex;flex-direction:column;justify-content:space-between;font:400 var(--p1)/var(--lh2) var(--pen);transform:rotate(-1.6deg);overflow-wrap:anywhere;box-shadow:5px 6px 0 rgba(21,18,58,.13)}
 .note:nth-child(even){transform:rotate(1.8deg);background:var(--haze)}.note:nth-child(3n){background:var(--pale)}
 .note small{font:400 var(--t1)/var(--lh) var(--body);color:var(--soft);margin-top:12px}
-.rx{position:absolute;right:8px;bottom:8px;display:flex;gap:2px;border-radius:99px}.rx button{all:unset;box-sizing:border-box;cursor:pointer;min-width:30px;height:30px;border-radius:99px;display:grid;place-items:center;font:var(--t3)/var(--lh) var(--body);transition:transform var(--base) var(--spring)}.rx button:hover{background:var(--lilac)}.rx button[aria-pressed=true]{background:#fff}.rx .add{font-weight:700;color:var(--press);background:rgba(255,255,255,.6)}.rx.open{background:#fff;padding:2px;box-shadow:0 0 0 2px var(--purple)}.rx.open button[aria-pressed=true]{background:var(--lilac)}.rx button:focus-visible{outline:2.5px solid var(--purple)}
+.rx{position:absolute;right:8px;bottom:8px;display:flex;gap:2px;border-radius:99px}.rx button{all:unset;box-sizing:border-box;cursor:pointer;min-width:30px;height:30px;border-radius:99px;display:grid;place-items:center;font:var(--t3)/var(--lh) var(--body);transition:transform var(--base) var(--spring)}.rx button:hover{background:var(--lilac)}.rx button[aria-pressed=true]{background:#fff}.rx .add{font-weight:700;color:var(--press);background:rgba(255,255,255,.6)}.rx:not(.open) button:not(.add){min-width:24px}.note:not(.mine) small{max-width:calc(100% - 96px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rx .n{align-self:center;padding:0 4px;font:600 var(--t2)/1 var(--body);color:var(--ink)}.rx.open{background:#fff;padding:2px;box-shadow:0 0 0 2px var(--purple)}.rx.open button[aria-pressed=true]{background:var(--lilac)}.rx button:focus-visible{outline:2.5px solid var(--purple)}
 .note::before{content:"";position:absolute;left:50%;top:-12px;width:24px;height:30px;margin-left:-12px;border-radius:12px 12px 0 0;background:var(--purple);box-shadow:inset 5px 5px 0 -1px var(--violet),-5px 19px 0 -10px var(--metal),5px 19px 0 -10px var(--metal)}
 .note.mine{background:#fff;outline:2.5px dashed var(--purple);outline-offset:-3px}
+/* a sent idea: pinned for real, so no dashes. While it flies over, its spot waits empty */
+.note.mine.set{background:var(--lilac);outline-style:solid}.note.mine.wait>*,.note.mine.wait::before{opacity:0}.note.mine.wait{background:#fff;outline-style:dashed}
+.note.flying{position:fixed;z-index:6;margin:0;pointer-events:none;transform:none}.note.flying::before{display:none}
 
 /* the road Ohmie walks */
 #road{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1}#road svg{position:absolute;inset:0;width:100%;height:100%}
@@ -284,6 +288,9 @@ h1,.name{font-weight:800;letter-spacing:-.045em}h1{line-height:1.08}.name i{font
  .shots figure,.shots figure:first-child,.shots.even figure:first-child,.shots.even figure:last-child{grid-column:span 6;aspect-ratio:4/3}
  .spec div{grid-template-columns:92px minmax(0,1fr);gap:12px}.card{padding:8px;border-radius:var(--r2)}
  .notes{grid-template-columns:1fr 1fr;column-gap:16px}
+ .rx:not(.open) button:nth-child(2):not(.add){display:none}.note:not(.mine) small{max-width:calc(100% - 72px)}
+ /* six notes make three rows here, so the channel moves to the gap under the second row */
+ .notes:has(.note:nth-child(5)){background-position:50% calc(66.667% + 2.3px),50% calc(66.667% + 4.3px),0 0}
  .shoot .tact{padding-inline:8px;font-size:var(--t2)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -425,7 +432,7 @@ a.dish:hover svg{transform:translateY(-4px)}a.dish:hover b{text-decoration:under
   <div class="ideas">
     <form id="ideaF">
       <label for="ideaT">Your idea</label><textarea id="ideaT" rows="3" maxlength="90" required placeholder="a lamp that turns on when I sigh"></textarea>
-      <label for="ideaN">Your name, if you like</label><input id="ideaN" maxlength="24" autocomplete="name">
+      <label for="ideaN">Your name, if you like</label><input id="ideaN" maxlength="24" autocomplete="name" placeholder="(Optional)">
       <button class="tact"><span>Send my idea</span></button>
       <p class="small" id="ideaM" role="status"></p>
     </form>
@@ -464,7 +471,9 @@ const EATS=[
  {kind:'bakery',d:'croissant',dishes:['butter croissant'],name:'Tangssant Viennoiserie',area:'Toronto, ON',link:''}];
 // your Beli profile link (in the app, share your profile and copy the link). Hidden while empty.
 const BELI='https://beliapp.co/app/torroe';
-// notes on the idea board: add the visitor ideas you like.
+// where visitors' ideas are kept (see backend/README.md). While it is empty, the form opens an email draft instead.
+const IDEAS_API='https://ohmie-ideas.emchen06.workers.dev';
+// what the board shows when IDEAS_API is empty or can't be reached.
 const IDEAS=[
  {t:'a friend. any friend',by:'Ohmie'},
  {t:'an umbrella (i rust)',by:'Ohmie'},
@@ -790,14 +799,50 @@ act('#ball',()=>{const n=performance.now();if(n-tap<330)spike();else bump();tap=
 addEventListener('keydown',e=>{if((e.code!=='Space'&&e.code!=='KeyS')||e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented||pv.open||e.target.closest?.('input,textarea,button,a,[role=button]'))return;const r=$('#yard').getBoundingClientRect(),by=r.top+r.height*.78;if(by>innerHeight||by<120)return;e.preventDefault();if(!e.repeat)e.code==='KeyS'?spike():bump()});
 
 /* ---------- idea board ---------- */
-// reactions stay in this visitor's browser until the site has a small database for shared counts
-const EMO=['\u2764\ufe0f','\ud83d\ude02','\ud83d\udd25','\ud83e\udd16','\ud83d\udca1'];let mineR={};try{mineR=JSON.parse(localStorage.getItem('ohmie-reactions'))||{}}catch{}
-const note=(t,by,mine)=>{const n=document.createElement('div'),p=document.createElement('span'),s=document.createElement('small');n.className='note'+(mine?' mine':'');p.textContent=t;s.textContent=by;n.append(p,s);if(mine)return n;
- const w=document.createElement('div');w.className='rx';const draw=(open)=>{const got=mineR[t]||[];w.replaceChildren(...(open?EMO:got).map(e=>{const b=document.createElement('button');b.type='button';b.textContent=e;b.setAttribute('aria-pressed',got.includes(e));b.setAttribute('aria-label','React with '+e);b.onclick=()=>{mineR[t]=got.includes(e)?got.filter(x=>x!==e):[...got,e];try{localStorage.setItem('ohmie-reactions',JSON.stringify(mineR))}catch{}draw(false)};return b}));if(!open){const a=document.createElement('button');a.type='button';a.className='add';a.textContent='+';a.setAttribute('aria-label','Add a reaction');a.onclick=()=>{draw(true);w.firstChild.focus()};w.append(a)}w.classList.toggle('open',!!open)};draw(false);
+// EMO's order is what the database stores, so only ever add to the end (and raise EMOJIS in backend/worker.js)
+const EMO=['\u2764\ufe0f','\ud83d\ude02','\ud83d\udd25','\ud83e\udd16','\ud83d\udca1'];
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const mineR=read('ohmie-reactions')||{};let me=read('ohmie-visitor');
+// a random number for this browser, so one visitor is one vote. It says nothing about who they are.
+const visitor=()=>{if(!me){me=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');keep('ohmie-visitor',me)}return me};
+const send=async(path,data)=>{const q=await fetch(IDEAS_API+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...data,visitor:visitor()})});return{status:q.status,...await q.json()}};
+const note=(q,own)=>{const n=document.createElement('div'),p=document.createElement('span'),s=document.createElement('small');n.className='note'+(own?' mine':'');p.textContent=q.t;s.textContent=q.by;n.append(p,s);if(own)return n;
+ const k=q.id?'#'+q.id:q.t,w=document.createElement('div'),got=()=>mineR[k]||[],c=q.c||EMO.map(e=>+got().includes(e));w.className='rx';
+ const flip=(e,on)=>{mineR[k]=on?[...got(),e]:got().filter(x=>x!==e);c[EMO.indexOf(e)]=Math.max(0,c[EMO.indexOf(e)]+(on?1:-1));keep('ohmie-reactions',mineR);draw(false)};
+ const btn=e=>{const b=document.createElement('button');b.type='button';b.textContent=e;b.setAttribute('aria-pressed',got().includes(e));b.setAttribute('aria-label','React with '+e);
+  b.onclick=async()=>{const on=!got().includes(e);flip(e,on);if(!q.id)return;try{if((await send('/react',{id:q.id,emoji:EMO.indexOf(e),on})).status!==200)throw 0}catch{flip(e,!on)}};return b};
+ const draw=open=>{const top=EMO.filter((e,i)=>c[i]>0).sort((a,b)=>got().includes(b)-got().includes(a)||c[EMO.indexOf(b)]-c[EMO.indexOf(a)]),sum=c.reduce((a,b)=>a+b,0);w.replaceChildren(...(open?EMO:top.slice(0,2)).map(btn));
+  if(!open){if(sum>1){const t=document.createElement('span');t.className='n';t.textContent=sum;t.title=sum+' reactions';w.append(t)}const a=document.createElement('button');a.type='button';a.className='add';a.textContent='+';a.setAttribute('aria-label','Add a reaction');a.onclick=()=>{draw(true);w.firstChild.focus()};w.append(a)}w.classList.toggle('open',!!open)};draw(false);
  w.addEventListener('focusout',e=>{if(w.classList.contains('open')&&e.relatedTarget&&!w.contains(e.relatedTarget))draw(false)});n.append(w);return n};
-const mine=note('yours goes here','',1);$('#notes').append(...IDEAS.map(q=>note(q.t,q.by)),mine);
-const draft=()=>{mine.firstChild.textContent=$('#ideaT').value.trim()||'yours goes here';mine.lastChild.textContent=$('#ideaN').value.trim()};$('#ideaF').oninput=draft;
-$('#ideaF').onsubmit=e=>{e.preventDefault();const t=$('#ideaT').value.trim();if(!t)return;const a=document.createElement('a');a.href='mailto:e265chen@uwaterloo.ca?subject='+encodeURIComponent('An idea for your bench')+'&body='+encodeURIComponent(t+'\n\n'+($('#ideaN').value.trim()||'Anonymous'));a.click();$('#ideaM').textContent='Your email app should open with the idea filled in. If it doesn\u2019t, send it to e265chen@uwaterloo.ca.'};
+const mine=note({t:'yours goes here',by:''},1),pinUp=list=>$('#notes').replaceChildren(...list.map(q=>note(q)),mine);pinUp(IDEAS);
+const draft=()=>{mine.classList.remove('set');mine.firstChild.textContent=$('#ideaT').value.trim()||'yours goes here';mine.lastChild.textContent=$('#ideaN').value.trim()};$('#ideaF').oninput=draft;
+// the idea leaves the form as a paper note, lands in its spot, and the LED drops in and blinks
+async function pinIt(t,n){mine.firstChild.textContent=t;mine.lastChild.textContent=n;mine.classList.add('set');if(still)return;
+ const a=$('#ideaT').getBoundingClientRect(),b=mine.getBoundingClientRect(),w=mine.offsetWidth,h=mine.offsetHeight,off=b.top<90||b.bottom>innerHeight-20,go=off?Math.max(-scrollY,Math.min(b.top+b.height/2-innerHeight/2,document.documentElement.scrollHeight-innerHeight-scrollY)):0,x=b.left+b.width/2-w/2,y=b.top+b.height/2-h/2-go,f=mine.cloneNode(true);
+ mine.classList.add('wait');f.classList.add('flying');f.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;document.body.append(f);
+ if(off)scrollBy({top:go,behavior:'smooth'}); // on phones the board scrolls up to meet the note
+ const dx=a.left+a.width/2-x-w/2,dy=a.top+a.height/2-y-h/2,up=Math.min(dy,0)-70;
+ try{await f.animate([{transform:`translate(${dx}px,${dy}px) scale(.7)`,opacity:0},{transform:`translate(${dx}px,${dy-14}px) scale(.9) rotate(-4deg)`,opacity:1,offset:.18,easing:'cubic-bezier(.4,0,.6,1)'},{transform:`translate(${dx*.45}px,${dy>=0?dy*.45-70:up}px) scale(1.08) rotate(7deg)`,opacity:1,offset:.62,easing:'cubic-bezier(.4,0,.7,1)'},{transform:'rotate(1.8deg)',opacity:1}],{duration:950}).finished}catch{}
+ f.remove();mine.classList.remove('wait');const at=getComputedStyle(mine).transform;
+ mine.animate([{transform:at+' scale(1.05,.93)'},{transform:at+' scale(.98,1.03)',offset:.45},{transform:at}],{duration:320,easing:'ease-out'});
+ mine.animate([{transform:'translateY(-46px)',opacity:0},{transform:'translateY(3px)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:340,delay:120,fill:'backwards',easing:'ease-in',pseudoElement:'::before'});
+ mine.animate([{backgroundColor:P},{backgroundColor:'#fff'},{backgroundColor:P}],{duration:300,delay:520,iterations:3,pseudoElement:'::before'});rover.brief('Ta-da')}
+// after sending, the form is greyed out until the wait is over. The backend enforces the same wait.
+let sent=read('ohmie-idea');const LATER='Come back later to send another one.';
+const lock=until=>{const left=until-Date.now(),on=left>0;for(const f of $('#ideaF').elements)f.disabled=on;if(on)setTimeout(()=>{lock(until);if(until<=Date.now())$('#ideaM').textContent=''},left+500)};
+if(IDEAS_API){
+ if(sent&&sent.until>Date.now()){mine.firstChild.textContent=sent.t;mine.lastChild.textContent=sent.n;mine.classList.add('set');$('#ideaM').textContent='Thanks for your idea! '+LATER;lock(sent.until)}else sent=null;
+ // the visitor's own idea is always the last note, so it is left out of the five
+ fetch(IDEAS_API+'/ideas').then(q=>q.json()).then(d=>pinUp(d.ideas.filter(q=>q.id!==sent?.id).slice(0,5).map(q=>({id:q.id,t:q.text,by:q.name||'Anonymous',c:q.counts})))).catch(()=>{});
+}
+$('#ideaF').onsubmit=async e=>{e.preventDefault();const t=$('#ideaT').value.trim().replace(/\s+/g,' '),n=$('#ideaN').value.trim(),m=$('#ideaM');if(!t)return;
+ if(!IDEAS_API){const a=document.createElement('a');a.href='mailto:e265chen@uwaterloo.ca?subject='+encodeURIComponent('An idea for your bench')+'&body='+encodeURIComponent(t+'\n\n'+(n||'Anonymous'));a.click();m.textContent='Your email app should open with the idea filled in. If it doesn\u2019t, send it to e265chen@uwaterloo.ca.';return}
+ const b=$('#ideaF .tact');b.disabled=true;m.textContent='Sending...';
+ try{const q=await send('/ideas',{text:t,name:n});
+  if(q.status===200){sent={t,n,id:q.id,until:Date.now()+q.wait};keep('ohmie-idea',sent);$('#ideaF').reset();lock(sent.until);m.textContent='Off it goes...';await pinIt(t,n);m.textContent='Pinned! '+LATER;return}
+  if(q.status===429){m.textContent='One idea at a time! '+LATER;return lock(Date.now()+q.wait)}
+  m.textContent=q.error==='link'?'No links, please. Try it in words.':'That didn\u2019t send. Try again in a moment.'}
+ catch{m.textContent='That didn\u2019t send. Try again in a moment.'}b.disabled=false};
 /* ---------- contact ---------- */
 const ICON={Email:'M2 4h20a1 1 0 0 1 1 1v.6L12 13 1 5.6V5a1 1 0 0 1 1-1ZM1 8v11a1 1 0 0 0 1 1h20a1 1 0 0 0 1-1V8l-11 7.4Z',
  LinkedIn:'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
