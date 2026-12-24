@@ -1,5 +1,5 @@
 <title>Emilee Chen's workbench</title>
-<meta name="claude:search" content="Personal portfolio website for Emilee Chen, an embedded engineer and computer engineering student. Opens with an introduction and a resume link beside a photobooth shaped like a makeup compact, where a small robot named Ohmie poses for a downloadable strip. Then internships as a logic trace, a hand-inked workbench of projects, skills as a circuit board, an about section with a top five music player and an outdoor scene and an idea board. Purple, lilac, white and navy.">
+<meta name="claude:search" content="Personal portfolio website for Emilee Chen, an embedded engineer and computer engineering student. Opens with an introduction and a resume link beside a photobooth shaped like a makeup compact, where a small robot named Ohmie poses for a downloadable strip. Then internships as a logic trace, a hand-inked workbench of projects, skills as a circuit board, an about section with a top five music player, three favourite places to eat and an outdoor scene and an idea board. Purple, lilac, white and navy.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Nanum+Pen+Script&family=Newsreader:ital,opsz,wght@1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -241,11 +241,12 @@ h1,.name{font-weight:800;letter-spacing:-.045em}h1{line-height:1.08}.name i{font
 .ideas label{display:block;font-weight:600;margin:0 0 4px}.ideas label+*{margin-bottom:16px}
 .ideas input,.ideas textarea{width:100%;font:var(--t3)/var(--lh) var(--body);color:var(--ink);background:#fff;border:2px solid var(--metal);border-radius:var(--r1);padding:12px;min-height:48px;resize:vertical;display:block}
 .ideas .small{margin-top:12px;min-height:3em}
-.bb{background:#fff;border-radius:var(--r1);padding:48px clamp(12px,2.4vw,32px);position:relative;box-shadow:inset 0 0 0 1.5px var(--lilac),0 7px 0 var(--haze);background-image:radial-gradient(circle,var(--haze) 2.6px,transparent 3px);background-size:22px 22px;background-position:center}
-.bb::before,.bb::after{content:"";position:absolute;left:14px;right:14px;height:7px;border-block:2.5px solid;border-color:var(--purple) var(--navy)}
-.bb::before{top:14px}.bb::after{bottom:14px}
-.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:32px 24px}
-.note{position:relative;background:var(--lilac);padding:32px 16px 12px;min-height:172px;display:flex;flex-direction:column;justify-content:space-between;font:400 var(--p2)/var(--lh2) var(--pen);transform:rotate(-1.6deg);overflow-wrap:anywhere;box-shadow:5px 6px 0 rgba(21,18,58,.13)}
+/* three pieces with a seam between them: power rail, terminal strip with the centre channel, power rail */
+.bb{--gap:44px;position:relative;display:grid;gap:4px;background:var(--metal);border-radius:var(--r1);box-shadow:0 0 0 1.5px var(--haze),0 6px 0 var(--haze)}
+.bb::before,.bb::after{content:"";box-sizing:border-box;height:54px;padding:10px 14px 10px 32px;background:linear-gradient(var(--purple),var(--purple)) 32px 5px/calc(100% - 46px) 2.5px no-repeat,linear-gradient(var(--navy),var(--navy)) 32px 46px/calc(100% - 46px) 2.5px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='34' viewBox='0 2 12 40' stroke-width='2.5' fill='none'%3E%3Cpath d='M1 11h10M6 6v10' stroke='%236a3de8'/%3E%3Cpath d='M1 33h10' stroke='%23161a52'/%3E%3C/svg%3E") 11px 10px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 44' fill='%23a39cc9'%3E%3Crect x='8' y='8' width='6' height='6' rx='1.5'/%3E%3Crect x='8' y='30' width='6' height='6' rx='1.5'/%3E%3Crect x='30' y='8' width='6' height='6' rx='1.5'/%3E%3Crect x='30' y='30' width='6' height='6' rx='1.5'/%3E%3Crect x='52' y='8' width='6' height='6' rx='1.5'/%3E%3Crect x='52' y='30' width='6' height='6' rx='1.5'/%3E%3Crect x='74' y='8' width='6' height='6' rx='1.5'/%3E%3Crect x='74' y='30' width='6' height='6' rx='1.5'/%3E%3Crect x='96' y='8' width='6' height='6' rx='1.5'/%3E%3Crect x='96' y='30' width='6' height='6' rx='1.5'/%3E%3C/svg%3E") 0 0/102px 34px round no-repeat content-box,#fff}
+.bb::before{border-radius:var(--r1) var(--r1) 0 0}.bb::after{border-radius:0 0 var(--r1) var(--r1)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:var(--gap) 20px;padding:26px clamp(12px,2vw,24px) 24px;background:linear-gradient(var(--haze) 0 2px,var(--lilac) 2px 12px,var(--pale) 12px) center/100% 14px no-repeat,linear-gradient(#fff,#fff) center/100% 26px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='8' y='8' width='6' height='6' rx='1.5' fill='%23a39cc9'/%3E%3C/svg%3E") 0 0/17px 17px round,#fff}
+.note{position:relative;background:var(--lilac);padding:24px 12px 8px;min-height:124px;display:flex;flex-direction:column;justify-content:space-between;font:400 var(--p1)/var(--lh2) var(--pen);transform:rotate(-1.6deg);overflow-wrap:anywhere;box-shadow:5px 6px 0 rgba(21,18,58,.13)}
 .note:nth-child(even){transform:rotate(1.8deg);background:var(--haze)}.note:nth-child(3n){background:var(--pale)}
 .note small{font:400 var(--t1)/var(--lh) var(--body);color:var(--soft);margin-top:12px}
 .rx{position:absolute;right:8px;bottom:8px;display:flex;gap:2px;border-radius:99px}.rx button{all:unset;box-sizing:border-box;cursor:pointer;min-width:30px;height:30px;border-radius:99px;display:grid;place-items:center;font:var(--t3)/var(--lh) var(--body);transition:transform var(--base) var(--spring)}.rx button:hover{background:var(--lilac)}.rx button[aria-pressed=true]{background:#fff}.rx .add{font-weight:700;color:var(--press);background:rgba(255,255,255,.6)}.rx.open{background:#fff;padding:2px;box-shadow:0 0 0 2px var(--purple)}.rx.open button[aria-pressed=true]{background:var(--lilac)}.rx button:focus-visible{outline:2.5px solid var(--purple)}
@@ -259,7 +260,7 @@ h1,.name{font-weight:800;letter-spacing:-.045em}h1{line-height:1.08}.name i{font
 #rover svg{display:block;width:100%;overflow:visible}#rover:focus-visible{outline:3px solid var(--purple)}
 
 @media(max-width:1080px){
- .hero{grid-template-columns:minmax(0,1fr) 150px;justify-content:center}.who{grid-column:1/-1}.compact{max-width:560px;justify-self:end;width:100%}
+ .hero{grid-template-columns:minmax(0,1fr) 196px;justify-content:center}.who{grid-column:1/-1}.compact{max-width:560px;justify-self:end;width:100%}
 }
 @media(max-width:820px){
  .deck{grid-template-columns:minmax(0,1fr)}
@@ -276,7 +277,7 @@ h1,.name{font-weight:800;letter-spacing:-.045em}h1{line-height:1.08}.name i{font
  .pv-grid{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:16px}.pv-grid svg{max-height:34vh;margin-bottom:16px}
  .shots figure,.shots figure:first-child,.shots.even figure:first-child,.shots.even figure:last-child{grid-column:span 6;aspect-ratio:4/3}
  .spec div{grid-template-columns:92px minmax(0,1fr);gap:12px}.card{padding:8px;border-radius:var(--r2)}
- .notes{grid-template-columns:1fr 1fr;gap:32px 16px}.note{padding-inline:12px;font-size:var(--t5)}
+ .notes{grid-template-columns:1fr 1fr;column-gap:16px}
  .shoot .tact{padding-inline:8px;font-size:var(--t2)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -297,8 +298,48 @@ h1,h2,h3,legend,label,.tact,.tabs,.opts,.who2 strong,.chip a,.name,.spec dt,.pla
 .opts .sw{flex:0 0 40px;width:40px;min-height:40px}.panel:has(.sw){gap:12px;align-items:center;padding-left:4px}
 .who .role{margin-top:4px;font-weight:700}
 @media(max-width:560px){.opts button{font-size:var(--t1);padding:0 2px}.base{padding-inline:16px}}
+/* my photos: a strip tucked behind Ohmie's, and polaroids. Tinted until you point at them */
+.ph{display:block;position:relative;background:var(--pale);overflow:hidden}.ph img{display:block;width:100%;height:100%;object-fit:cover}
+@media(hover:hover){.ph img{filter:grayscale(1);transition:filter var(--base) var(--ease)}.ph::after{content:"";position:absolute;inset:0;background:var(--violet);mix-blend-mode:soft-light;transition:opacity var(--base) var(--ease)}
+ .ph:not(:has(img))::after{display:none}.pola:hover img,.mystrip:hover img,.mystrip[aria-pressed=true] img{filter:none}.pola:hover .ph::after,.mystrip:hover .ph::after,.mystrip[aria-pressed=true] .ph::after{opacity:0}}
+.strips{position:relative}.strips .strip{z-index:1}
+.mystrip{all:unset;box-sizing:border-box;position:absolute;left:40px;top:12px;width:150px;padding:8px;background:#fff;cursor:pointer;transform:rotate(6deg);box-shadow:-3px 3px 0 var(--haze);transition:transform var(--base) var(--ease)}
+.mystrip .ph{aspect-ratio:4/3;margin-bottom:8px}.mystrip .cp1{display:block;text-align:center;font:400 var(--p1)/var(--lh2) var(--pen);padding:4px 0 8px;overflow-wrap:anywhere}
+.mystrip:hover{transform:translateX(12px) rotate(7deg)}.mystrip[aria-pressed=true]{z-index:2;transform:rotate(2deg)}.mystrip:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.pola{margin:0;position:relative;background:#fff;padding:8px 8px 4px;box-shadow:4px 5px 0 var(--haze);transform:rotate(-3deg);transition:transform var(--base) var(--ease)}
+.pola.wide{width:156px}.pola.tall{width:120px}.pola.wide .ph{aspect-ratio:4/3}.pola.tall .ph{aspect-ratio:3/4}
+.pola figcaption{font:400 var(--p1)/var(--lh2) var(--pen);color:var(--ink);text-align:center;padding:4px 0;overflow-wrap:anywhere}
+.pola:hover{transform:rotate(-1deg)}
+.wall{position:absolute;right:190px;top:-34px;display:flex;align-items:flex-start;gap:24px}.head>.wall{padding:0}
+.wall .pola:nth-child(even){transform:rotate(4deg);margin-top:-14px}.wall .pola:nth-child(even):hover{transform:rotate(2deg)}
+.wall .pola::before{content:"";position:absolute;left:50%;top:-9px;width:52px;height:18px;margin-left:-26px;background:var(--violet);opacity:.75;transform:rotate(-2deg)}
+.field{position:absolute;left:35%;bottom:7%;z-index:2;display:flex;gap:16px}.field .pola{transform:rotate(-7deg);box-shadow:5px 6px 0 var(--press)}.field .pola:hover{transform:rotate(-5deg)}.field .pola.wide{width:clamp(100px,11.5vw,156px)}.field .pola.tall{width:clamp(80px,9vw,120px)}
+@media(max-width:1000px){.wall .pola:first-child{display:none}}
+@media(max-width:700px){.wall{display:none}}
+@media(max-width:560px){.mystrip{position:relative;left:0;top:0;order:2;width:94%;margin:-6px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 8px;transform:rotate(-1.2deg)}.mystrip:hover,.mystrip[aria-pressed=true]{transform:rotate(-1.2deg);z-index:auto}.mystrip .cp1{grid-column:1/-1;padding:0 0 4px}
+ .strips{display:flex;flex-direction:column}.field{left:36%;bottom:5%}.field .pola{padding:4px 4px 0}.field .pola.wide{width:78px}.field .pola.tall{width:62px}.field .pola figcaption{font-size:var(--t2);padding:2px 0 4px}}
+@media(prefers-reduced-motion:reduce){.pola,.mystrip,.ph img,.ph::after{transition:none!important}}
+/* top eats: three plates on a counter */
+#eats{margin-top:64px}#eats h3{font-size:var(--t6);letter-spacing:-.03em}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;position:relative}
+.dish{color:inherit;text-decoration:none;text-align:center;padding-inline:8px}
+.dish .pl{display:flex;align-items:flex-end;justify-content:center;height:220px;border-bottom:4px solid var(--ink);margin-inline:-8px;margin-bottom:16px}
+.dw{position:relative;display:block;--dh:164px}.dw.lunch{--dh:clamp(118px,12.4vw,158px)}.dw.croissant{--dh:134px}
+.dw>svg{display:block;height:var(--dh);width:auto;overflow:visible;margin-bottom:-3px;transition:transform var(--base) var(--ease)}
+/* comic labels: a small bubble with a tail pointing at the dish */
+.tag{position:absolute;width:max-content;max-width:132px;padding:4px 10px 5px;background:#fff;border:2.5px solid var(--ink);border-radius:var(--r1);font:400 var(--p1)/.95 var(--pen);color:var(--ink);text-wrap:balance;transform:rotate(3deg)}.tag.l{transform:rotate(-3deg)}
+.tag::after{content:"";position:absolute;left:16px;top:calc(100% - .5px);width:20px;height:17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 17'%3E%3Cpath d='M2 0L1.5 14L18 0' fill='%23fff' stroke='%2315123a' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M3.2 0H16' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E")}.tag.l::after{left:auto;right:16px;transform:scaleX(-1)}
+a.dish:hover svg{transform:translateY(-4px)}a.dish:hover b{text-decoration:underline;text-underline-offset:4px}
+.dish .tx{display:block}.dish em{display:block;font:400 var(--p2)/var(--lh2) var(--pen);color:var(--press)}
+.dish b{display:block;font:700 var(--t5)/1.25 var(--head);letter-spacing:-.03em;margin-top:4px;text-wrap:balance;overflow-wrap:anywhere}.dish small{display:flex;justify-content:center;align-items:center;gap:4px;font-size:var(--t2);color:var(--soft);margin-top:4px}.dish small svg{width:17px;height:21px;overflow:visible}
+/* Beli link: an order ticket with punched sides */
+.beli{display:inline-flex;align-items:center;gap:12px;margin-top:32px;padding:10px 28px 12px;font:400 var(--p2)/1 var(--pen);color:var(--ink);text-decoration:none;background:radial-gradient(circle at 0 50%,transparent 9px,var(--lilac) 9.5px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 9px,var(--lilac) 9.5px) 100% 0/51% 100% no-repeat;transform:rotate(-1.5deg);transition:transform var(--base) var(--ease)}
+.beli svg{width:26px;height:30px;overflow:visible}.beli i{font-style:normal;color:var(--press);padding-left:14px;border-left:2.5px dashed var(--violet);line-height:28px;transition:transform var(--base) var(--ease)}
+.beli:hover{transform:rotate(0) translateY(-2px)}
+@media(max-width:1000px){.menu{grid-template-columns:minmax(0,1fr);gap:32px}.dish{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:end;text-align:left;padding:0}.dish .pl{margin:0;height:196px}.dw.lunch{--dh:138px}.dish .tx{padding-bottom:8px}.dish small{justify-content:flex-start}}
+@media(max-width:560px){.beli{font-size:var(--p1);padding-inline:22px;gap:10px}.dish{grid-template-columns:minmax(0,172px) minmax(0,1fr);gap:16px}.dish .pl{height:164px}.dw.lunch{--dh:92px}.dw.matcha{--dh:112px}.dw.croissant{--dh:92px}.tag{font-size:19px;padding:3px 7px 4px;max-width:84px}.tag.l{right:50%!important;bottom:88%!important}.tag.r{left:56%!important;bottom:76%!important}.tag.one{max-width:128px;left:50%!important;bottom:calc(100% + 4px)!important;translate:-50%}.dish em{font-size:var(--p1)}.dish b{font-size:var(--t4)}}
+@media(prefers-reduced-motion:reduce){.beli,.beli i,.dw>svg{transition:none!important}}
 </style>
-
 <nav aria-label="Main"><div class="chip"><i></i><a href="#top" class="x">Photobooth</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#ideas">Ideas</a></div></nav>
 
 <header class="band" id="top"><div class="wrap hero">
@@ -326,7 +367,7 @@ h1,h2,h3,legend,label,.tact,.tabs,.opts,.who2 strong,.chip a,.name,.spec dt,.pla
       <p id="smsg" role="status"></p>
     </div>
   </div>
-  <div class="strip" id="strip"></div>
+  <div class="strips"><button class="mystrip" id="myStrip" aria-pressed="false" aria-label="A photo strip of Emilee and friends. Press to bring it to the front"></button><div class="strip" id="strip"></div></div>
 </div></header>
 
 <main>
@@ -336,13 +377,13 @@ h1,h2,h3,legend,label,.tact,.tabs,.opts,.who2 strong,.chip a,.name,.spec dt,.pla
 </div></section>
 
 <section class="band" id="projects">
-  <div class="wrap head"><div><h2>What I've built</h2><p class="lead">Pick something up off the bench.</p></div><span class="perch" data-k="Peace"></span></div>
+  <div class="wrap head"><div><h2>What I've built</h2><p class="lead">Pick something up off the bench.</p></div><div class="wall" id="wall"></div><span class="perch" data-k="Peace"></span></div>
   <div class="bench" id="bench"></div>
   <div class="stage"><div class="wrap show" id="show" aria-live="polite"></div></div>
 </section>
 
 <section class="band dark edge" id="skills"><div class="wrap">
-  <div class="head"><div><h2>My pinout</h2><p class="lead" id="probe" aria-live="polite">Hover or tap a pin to see where I've used it. There are doodles on the silicon, too.</p></div><span class="perch" data-k="Ta-da"></span></div>
+  <div class="head"><div><h2>My pinout</h2><p class="lead" id="probe" aria-live="polite">Hover or tap a pin to see where I've used it.</p></div><span class="perch" data-k="Ta-da"></span></div>
   <div id="pcb"></div>
 </div></section>
 
@@ -362,6 +403,11 @@ h1,h2,h3,legend,label,.tact,.tabs,.opts,.who2 strong,.chip a,.name,.spec dt,.pla
         <div class="dial" id="dial"><button class="knob" id="knob" role="slider" aria-label="Song" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><span></span></button></div></div>
       <div class="tracks" id="tracks"></div>
     </div></div>
+  </div></div>
+  <div style="padding-left:var(--gl);padding-right:var(--gr)"><div class="wrap" id="eats">
+    <h3>And my top eats</h3>
+    <div class="menu" id="menu"></div>
+    <a class="beli" id="beli" target="_blank" rel="noopener" hidden></a>
   </div></div>
   <div class="yard" id="yard"></div>
 </section>
@@ -403,11 +449,25 @@ const TOP5=[
  {t:'Tears',a:'Rich Brian'},
  {t:'Treasure In The Hills',a:'Leon Thomas'},
  {t:'Someone I Never Had',a:'Rocco'}];
+// top eats. dishes are the labels on the drawing. area and link are optional: leave them as '' to hide them. link can be a map or the place's website.
+const EATS=[
+ {kind:'restaurant',d:'lunch',dishes:['crab fried rice','morning glory'],name:'The Lunch Lady of Saigon',area:'Toronto, ON',link:''},
+ {kind:'cafe/matcha',d:'matcha',dishes:['strawberry matcha cream latte'],name:'I am a cake',area:'Toronto, ON',link:''},
+ {kind:'bakery',d:'croissant',dishes:['butter croissant'],name:'Tangssant Viennoiserie',area:'Toronto, ON',link:''}];
+// your Beli profile link (in the app, share your profile and copy the link). Hidden while empty.
+const BELI='https://beliapp.co/app/torroe';
 // notes on the idea board: add the visitor ideas you like.
 const IDEAS=[
  {t:'a friend. any friend',by:'Ohmie'},
  {t:'an umbrella (i rust)',by:'Ohmie'},
  {t:'a smaller robot to do my chores',by:'Ohmie'}];
+// my own photos. Put the image files next to this page and write their names in src, like src:'friends.jpg'.
+// strip: four photos, landscape 4:3. Polaroids: shape is 'portrait' (3:4) or 'landscape' (4:3). Photos are cropped to fit.
+const MY_PHOTOS={
+ strip:[{src:'',alt:''},{src:'',alt:''},{src:'',alt:''},{src:'',alt:''}],
+ stripCaption:'your caption',
+ bench:[{shape:'landscape',src:'',alt:'',cap:'your caption'},{shape:'portrait',src:'',alt:'',cap:'your caption'}],
+ field:[{shape:'landscape',src:'',alt:'',cap:'your caption'}]};
 // photos: set src to an image path and it replaces the placeholder.
 const PROJECTS=[
  {id:'stillpoint',d:'band',n:'StillPoint',tag:'in progress',sp:['Still','point'],one:'A wrist-worn sleep and recovery band that measures what wearables actually measure: light through skin. I\u2019m writing the sensor drivers and signal chain myself, because \u201cheart rate\u201d is easy to print and hard to earn.',
@@ -434,6 +494,8 @@ const JOBS=[
  {id:'canadalife',d:'laptop',n:'Canada Life',r:'Software/Salesforce Developer Intern',w:'May to Aug 2025',a:4,b:8,sn:'Canada Life',rs:'Software/Salesforce Developer Intern',li:[]}];
 const PINS=[{Languages:['C','C++','Python','Rust','VHDL'],Embedded:['FreeRTOS','Zephyr','Embedded Linux','STM32 HAL','Bootloaders / DFU','MISRA C','USB CDC','BLE']},
  {Hardware:['nRF52840','STM32','ESP32','PIC32','Arm Cortex-M','Raspberry Pi','FPGA','Segger J-Link'],Tools:['CppUTest','pytest','Jenkins','GitLab CI/CD','Docker','Git']}];
+// the small mark etched on the chip: your name, then a revision (3A, like your term)
+const DIE=['E. Chen','rev 3A'];
 // which jobs and projects used each skill
 const USED={'C':'Onsemi, Geotab, StillPoint, S-KBD67, SpeakEasy','C++':'Geotab, S-KBD67, SpeakEasy','Python':'Onsemi, Geotab, the drone lab, S-KBD67, AnyPen','Rust':'Geotab','FreeRTOS':'Onsemi','Zephyr':'Onsemi, StillPoint','Embedded Linux':'Geotab','STM32 HAL':'SpeakEasy','Bootloaders / DFU':'Onsemi','USB CDC':'Onsemi','BLE':'StillPoint','nRF52840':'StillPoint','STM32':'SpeakEasy','ESP32':'S-KBD67','PIC32':'Onsemi','Arm Cortex-M':'Onsemi','CppUTest':'Onsemi','pytest':'Onsemi','Jenkins':'Onsemi','VHDL':'ECE124, ECE224','MISRA C':'Onsemi','Raspberry Pi':'AnyPen','FPGA':'Onsemi','Segger J-Link':'Onsemi','GitLab CI/CD':'Geotab','Docker':'Geotab','Git':'Onsemi, Geotab'};
 /* ======================================== */
@@ -587,9 +649,9 @@ function pcb(){const w=$('#pcb').clientWidth;if(!w||Math.abs(w-pw)<4)return;pw=w
   die+=R(ix,y2,iw*.64,h2,'#4a21c4')+sea(ix+3,y2+3,iw*.64-6,h2-6,120)+R(ix+iw*.64+8,y2,iw*.36-8,h2*.52,'#4a21c4')+coil(ix+iw*.82+4,y2+h2*.26,iw*.12)+R(ix+iw*.64+8,y2+h2*.52+7,iw*.36-8,h2*.48-7,M)+Hz(ix+iw*.64+8,y2+h2*.52+7,iw*.36-8,h2*.48-7,6,'#6a3de8');
   // sram
   for(const k of[0,1,2,3]){const w=(iw-18)/4,x=ix+k*(w+6);die+=R(x,y3,w,h3,'#c9b8ff')+V(x,y3,w,h3,5,'#a98bff')+Hz(x,y3,w,h3,5,'#a98bff')}
-  // empty silicon, where engineers leave doodles
-  die+=R(ix,y4,iw,h4,'#0c0d2e')+`<g transform="translate(${ix+iw*.18-h4*.38} ${y4+2}) scale(${(h4-4)/240})">${robot({...BASE,...POSE.Wave})}</g>`+ballArt(ix+iw*.53,y4+h4/2,h4*.3)+`<g transform="translate(${ix+iw*.84} ${y4+h4/2})" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle r="${h4*.19}" fill="#fff"/>${[...Array(8)].map((_,i)=>`<path d="M0 ${-h4*.28}V${-h4*.4}" transform="rotate(${i*45})"/>`).join('')}</g>`}
- else{const x=dx+5,w=dw-10,h=dh/5;die+=R(x,dy+6,w,h,P)+V(x,dy+6,w,h,4,'#8a63f5')+R(x,dy+h+12,w,h*1.3,'#4a21c4')+sea(x+1,dy+h+14,w-2,h*1.3-4,40)+R(x,dy+h*2.3+18,w,h*.9,'#c9b8ff')+V(x,dy+h*2.3+18,w,h*.9,5,'#a98bff')+Hz(x,dy+h*2.3+18,w,h*.9,5,'#a98bff')+coil(cx,dy+h*3.75+16,10)+ballArt(cx,dy+dh-20,10)}
+  // quiet silicon with a maker's mark, like the initials and revision etched on a real die
+  const my=y4+h4/2,q=4.5;die+=R(ix,y4,iw,h4,'#0c0d2e')+`<text x="${ix+14}" y="${(my+6).toFixed(1)}" font-size="17" font-weight="700" letter-spacing=".5" fill="#c9b8ff">${esc(DIE[0])}</text><text x="${ix+iw-44}" y="${(my+5).toFixed(1)}" text-anchor="end" font-size="13" fill="#8a63f5">${esc(DIE[1])}</text>`+[0,1,2,3,4,5].map(i=>R(ix+iw-32+(i%3)*8,my-q-1.5+(i/3|0)*8,q,q,'#8a63f5')).join('')}
+ else{const x=dx+5,w=dw-10,h=dh/5;die+=R(x,dy+6,w,h,P)+V(x,dy+6,w,h,4,'#8a63f5')+R(x,dy+h+12,w,h*1.3,'#4a21c4')+sea(x+1,dy+h+14,w-2,h*1.3-4,40)+R(x,dy+h*2.3+18,w,h*.9,'#c9b8ff')+V(x,dy+h*2.3+18,w,h*.9,5,'#a98bff')+Hz(x,dy+h*2.3+18,w,h*.9,5,'#a98bff')+coil(cx,dy+h*3.75+16,10)+`<text x="${cx}" y="${dy+dh-12}" text-anchor="middle" font-size="12" font-weight="700" fill="#c9b8ff">${esc(DIE[0].split(' ').map(w=>w[0]).join(''))}</text>`}
  $('#pcb').innerHTML=`<svg viewBox="0 0 ${VW} ${H}" role="group" aria-label="Skills drawn as the pins of a microcontroller">
   ${big?`<g fill="none" stroke="#a98bff" stroke-width="3.5"><path d="M${cx-30} ${top}V${top-34}M${cx+30} ${top}V${top-34}M${cx-60} ${top+ch}v26l-26 26H${cx-150}M${cx+60} ${top+ch}v26l26 26H${cx+150}"/></g><rect x="${cx-54}" y="${top-66}" width="108" height="38" rx="19" fill="#f2eeff"/><rect x="${cx-46}" y="${top-59}" width="92" height="24" rx="12" fill="none" stroke="#a98bff" stroke-width="2.5"/><circle cx="${cx-168}" cy="${top+ch+52}" r="19" fill="#15123a" stroke="#f2eeff" stroke-width="4"/><path d="M${cx-184} ${top+ch+44}h32" stroke="#f2eeff" stroke-width="5"/><rect x="${cx+150}" y="${top+ch+40}" width="42" height="24" rx="3" fill="#f2eeff"/><circle cx="${cx+171}" cy="${top+ch+52}" r="7" fill="#fff" stroke="${P}" stroke-width="3"/>`:''}
   <rect x="${cx-half}" y="${top}" width="${cw}" height="${ch}" rx="${big?10:6}" fill="#0c0d2e" stroke="#a39cc9" stroke-width="2.5"/><circle cx="${cx-half+(big?18:9)}" cy="${top+(big?16:9)}" r="${big?6:3}" fill="#a39cc9"/>${side(PINS[0],-1)}${side(PINS[1],1)}${die}
@@ -619,6 +681,37 @@ function shut(){if(!pv.open)return;const done=()=>{pv.close();document.documentE
 pv.addEventListener('cancel',e=>{e.preventDefault();shut()});
 pv.addEventListener('click',e=>{if(e.target.closest('[data-x]'))shut();const n=e.target.closest('[data-n]');if(n)open(n.dataset.n,n)});
 
+
+/* ---------- top eats ---------- */
+seed=41;
+// crab fried rice in its two-handled pan with the sauce cup, and morning glory on a scalloped plate. Drawn in layers, back to front
+const tube=(d,w,c)=>[[d,w],[d,w*.45,c]],scallop=(x,y,a,b)=>'M'+[...Array(97)].map((_,i)=>{const t=i/96*6.2832,k=1+.035*Math.abs(Math.sin(t*7));return (x+Math.cos(t)*a*k).toFixed(1)+' '+(y+Math.sin(t)*b*k).toFixed(1)}).join('L')+'Z';
+const layers=(w,h,...l)=>({w,h,g:l.map(([f,k])=>D(w,h,f,k).g).join('')});
+const rice=layers(340,186,
+ [[[el(104,158,100,22),W]],[[el(104,158,100,22),4.5],...tube('M42 78L35 50Q34 40 45 38L78 34Q87 33 89 42L93 66',9,'#c9b8ff')]],
+ [[['M20 92C22 128 40 152 70 157H138C168 152 186 128 188 92Z','#a39cc9'],[el(104,92,84,30),W],['M30 92C42 68 70 60 104 60C140 60 168 70 178 92C160 116 48 116 30 92Z',L]],[['M20 92C22 128 40 152 70 157H138C168 152 186 128 188 92',4.8],[el(104,92,84,30),4],['M40 86l8 -3M48 98l8 2M62 104l8 -2M80 108l8 1M56 74l7 3M98 106l8 -2M116 110l7 -2M156 76l7 3M168 92l-7 3',2.4],['M44 122q6 16 20 24',3,'#f2eeff']]],
+ [[['M54 84C54 60 78 44 100 44C122 44 136 58 134 78C118 94 74 98 54 84Z',W],['M72 62C76 42 108 34 122 50C134 60 124 74 110 70C98 80 68 78 72 62Z',P],['M50 72l9 -5l5 7l-9 5ZM126 60l9 -3l4 7l-9 4ZM70 92l8 -3l4 6l-8 4ZM100 90l8 -3l3 7l-8 3Z','#4a21c4']],[['M54 84C54 60 78 44 100 44C122 44 136 58 134 78',3.6],['M72 62C76 42 108 34 122 50C134 60 124 74 110 70C98 80 68 78 72 62Z',3],['M64 80l8 3M84 84l7 -3M116 82l6 -4',2.4],[el(86,58,1.6)+el(96,50,1.6)+el(106,58,1.6)+el(98,65,1.6)+el(114,54,1.6),2,'#dcd1ff']]],
+ [[['M118 86C119 102 127 109 143 109C159 109 167 102 168 86Z','#c9b8ff'],[el(143,86,25,11),W],[el(143,87,18,7),N]],[['M118 86C119 102 127 109 143 109C159 109 167 102 168 86',3.6],[el(143,86,25,11),3.4],[el(143,87,18,7),2.4],[el(136,86,1.6)+el(146,89,1.6)+el(151,85,1.6),2.4,'#a98bff'],...tube('M134 138L143 160Q147 169 157 166L188 154Q198 150 194 141L186 122',9,'#c9b8ff')]]);
+const glory=layers(340,186,
+ [[[scallop(238,150,68,25),W]],[[scallop(238,150,68,25),4.5],[el(238,148,57,17),2.6,'#262b6b']]],
+ [[['M224 110C210 100 208 82 216 68C231 76 238 96 224 110Z','#4a21c4'],['M246 102C236 84 244 64 260 56C270 72 266 94 246 102Z','#4a21c4'],['M264 112C264 94 280 80 300 82C300 100 284 116 264 112Z','#4a21c4']],[['M224 110C210 100 208 82 216 68C231 76 238 96 224 110ZM246 102C236 84 244 64 260 56C270 72 266 94 246 102ZM264 112C264 94 280 80 300 82C300 100 284 116 264 112Z',3.4],['M222 102L217 80M249 92L258 68M272 106L292 88',2.2,'#a98bff']]],
+ [[],['M250 160L290 122','M234 162L276 110','M190 148L228 106','M218 161L264 104','M203 157L246 98','M196 134L268 152'].flatMap(d=>[[d,12],[d,6.5,'#dcd1ff']])],
+ [[['M226 138C214 126 198 126 186 136C196 150 214 152 226 138Z','#4a21c4'],['M242 130C250 116 266 114 280 124C270 138 254 142 242 130Z',P],['M206 116l11 -5l8 8l-5 10l-12 -2ZM262 146l11 -3l6 9l-8 8l-10 -4Z',W]],[['M226 138C214 126 198 126 186 136C196 150 214 152 226 138ZM242 130C250 116 266 114 280 124C270 138 254 142 242 130Z',3.2],['M218 138L196 137M250 129L270 125',2.2,'#a98bff'],['M206 116l11 -5l8 8l-5 10l-12 -2ZM262 146l11 -3l6 9l-8 8l-10 -4Z',2.8]]]);
+ART.lunch={w:340,h:186,g:rice.g+`<g transform="translate(34 0)">${glory.g}</g>`};
+ART.matcha=D(140,206,[['M92 44L101 6l11 3L104 48Z',M],['M20 56H116L106 196H30Z',W],['M27 158C48 150 66 166 84 156C96 152 102 154 109 158L106 196H30Z',M],['M24 114C46 104 62 124 84 114C96 110 104 111 112 114L109 158C102 154 96 152 84 156C66 166 48 150 27 158Z',L],['M21 72H115L112 114C104 111 96 110 84 114C62 124 46 104 24 114Z',P],[el(46,178,6)+el(68,184,5)+el(90,176,6),P],['M17 74C10 56 30 46 42 52C50 38 76 38 84 48C100 42 122 52 119 72C106 80 98 70 86 77C74 84 60 70 46 79C34 84 22 82 17 74Z',W],['M42 26C42 14 84 14 84 26C84 40 72 52 63 58C54 52 42 40 42 26Z',P],['M63 25l-9 -1l-8 3l3 -8l-6 -4l10 -1l3 -7l7 5l7 -5l3 7l10 1l-6 4l3 8l-8 -3Z','#4a21c4']],
+ [['M96 42L101 6l11 3L105 44',3.8],['M20 78L30 196H106L116 78',5],['M24 114C46 104 62 124 84 114C96 110 104 111 112 114',2.8],['M27 158C48 150 66 166 84 156C96 152 102 154 109 158',2.8],['M17 74C10 56 30 46 42 52C50 38 76 38 84 48C100 42 122 52 119 72C106 80 98 70 86 77C74 84 60 70 46 79C34 84 22 82 17 74Z',4.2],['M42 26C42 14 84 14 84 26C84 40 72 52 63 58C54 52 42 40 42 26Z',3.6],['M52 32v3M63 31v3M74 32v3M57 41v3M69 41v3M63 49v2',2.4,'#dcd1ff'],[el(46,178,6)+el(68,184,5)+el(90,176,6),2.4],['M34 90l3 34',2.6,'#dcd1ff']]);
+ART.croissant=layers(250,150,
+ [[[el(125,114,118,30),W]],[[el(125,114,118,30),4.5],[el(125,113,104,24),2,'#a98bff'],[el(125,112,90,19),2,'#a98bff']]],
+ [[['M222 54C234 51 242 62 239 75L228 77C227 67 225 60 222 54Z','#4a21c4'],['M196 36C212 35 227 52 229 77L216 83C214 62 208 46 196 36Z',P],['M184 30C200 35 215 54 217 83L202 92C206 74 200 50 184 30Z',L],['M156 20C178 17 199 40 205 68C208 86 200 98 182 102C186 84 184 68 176 50C170 36 164 27 156 20Z','#4a21c4'],
+  ['M20 112C9 102 13 90 28 84L41 79L47 113C38 119 28 118 20 112Z','#4a21c4'],['M40 80L54 66C58 84 62 100 62 115L46 113Z',L],['M54 66C58 58 62 54 70 50C79 72 85 96 83 117L62 115C62 100 58 84 54 66Z',P],['M70 50L84 40C95 62 104 92 101 119L82 117C84 96 78 72 70 50Z',L],['M84 40C90 34 96 30 104 28C118 54 128 90 125 121L100 119C104 92 94 62 84 40Z',P],['M104 28C106 21 110 16 117 13C141 34 159 80 151 129C142 131 132 127 124 121C128 90 118 54 104 28Z',L],['M116 13C140 3 165 22 177 50C187 76 185 104 172 119C164 127 157 130 150 129C158 80 140 34 116 13Z',P]],
+  [['M222 54C234 51 242 62 239 75L228 77',4],['M196 36C212 35 227 52 229 77L216 83C214 62 208 46 196 36',3.6],['M184 30C200 35 215 54 217 83L202 92',3.4],['M156 20C178 17 199 40 205 68C208 86 200 98 182 102',4.2],['M41 79L28 84C13 90 9 102 20 112C28 118 38 119 47 113L41 79',4],['M41 79L54 66C58 84 62 100 62 115H47',3.4],['M54 66C58 58 62 54 70 50C79 72 85 96 83 117L62 115',4],['M70 50L84 40C95 62 104 92 101 119L82 117',3.4],['M84 40C90 34 96 30 104 28C118 54 128 90 125 121L100 119',4],['M104 28C106 21 110 16 117 13C141 34 159 80 151 129C142 131 132 127 124 121',4],['M116 13C140 3 165 22 177 50C187 76 185 104 172 119C164 127 157 130 150 129',4.8],
+   ['M110 26C130 54 140 90 134 122M114 21C137 50 149 88 143 126M76 50C88 72 95 96 92 116M48 76C53 90 55 102 55 112M194 40C204 52 210 68 210 84',1.9,'#6a3de8'],['M138 22Q160 38 168 70M94 40Q108 64 113 92M63 62Q71 80 73 98',3.2,'#dcd1ff'],['M22 104l8 -4M24 110l8 -3M232 62l4 -2M233 69l5 -1',2,'#a98bff']]]);
+ART.pin=D(40,54,[['M20 50C10 36 4 28 4 19a16 16 0 0 1 32 0C36 28 30 36 20 50Z',P],[el(20,19,6),W]],[['M20 50C10 36 4 28 4 19a16 16 0 0 1 32 0C36 28 30 36 20 50Z',5],[el(20,19,6),3.4]]);
+ART.fork=D(44,54,[],[['M10 4v14q0 7 6 7t6 -7V4M16 4v46',4.4],['M36 50V4q-9 8 -8 24h8',4.4]]);
+// where each label sticks out of its drawing
+const TAGS={lunch:['right:66%;bottom:88%','left:78%;bottom:68%'],matcha:['left:96%;bottom:66%'],croissant:['left:68%;bottom:86%']};
+$('#menu').innerHTML=EATS.map(q=>{const t=q.link?'a':'div',n=q.dishes||[];return `<${t} class="dish"${q.link?` href="${esc(q.link)}" target="_blank" rel="noopener"`:''}><span class="pl"><span class="dw ${q.d}">${art(q.d)}${n.map((x,i)=>`<span class="tag ${n.length<2?'one':i?'r':'l'}" style="${(TAGS[q.d]||[])[i]||''}">${esc(x)}</span>`).join('')}</span></span><span class="tx"><em>${esc(q.kind)}</em><b>${q.name[0]==='['?`<span class="fill">${esc(q.name)}</span>`:esc(q.name)}</b>${q.area?`<small>${art('pin')}${esc(q.area)}</small>`:''}</span></${t}>`}).join('');
+if(BELI){$('#beli').href=BELI;$('#beli').innerHTML=art('fork')+'<span>See the rest on my Beli</span><i aria-hidden="true">go</i>';$('#beli').hidden=false}
 
 /* ---------- music ---------- */
 const NOW={t:LASTFM.user?'Checking\u2026':'[shows live once Last.fm is connected]',a:'',now:1};
@@ -742,6 +835,20 @@ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;squish(b)
 
 /* ---------- Ohmie walks a trace down the page ---------- */
 const rv=$('#rover');rv.innerHTML='<svg viewBox="0 10 200 226"></svg>';
+/* ---------- my photos ---------- */
+const snapHTML=q=>`<span class="ph">${q.src?`<img src="${esc(q.src)}" alt="${esc(q.alt)}" loading="lazy">`:''}</span>`,pola=q=>`<figure class="pola ${q.shape==='portrait'?'tall':'wide'}">${snapHTML(q)}<figcaption>${esc(q.cap)}</figcaption></figure>`;
+$('#myStrip').innerHTML=MY_PHOTOS.strip.map(snapHTML).join('')+`<span class="cp1">${esc(MY_PHOTOS.stripCaption)}</span>`;
+// the strip coming forward slides out and back over the top; the other one just makes room
+function shuffle(mine){const a=$('#myStrip'),b=$('#strip');if((a.getAttribute('aria-pressed')==='true')===mine)return;
+ const was=[a,b].map(n=>getComputedStyle(n).transform);a.setAttribute('aria-pressed',mine);if(still||innerWidth<=560)return;
+ const go=(n,from,to,mid,z0,z1)=>n.animate([{transform:from,zIndex:z0},{transform:mid,zIndex:z0,offset:.45},{transform:mid,zIndex:z1,offset:.46},{transform:to,zIndex:z1}],{duration:460,easing:'cubic-bezier(.4,0,.2,1)'});
+ if(mine){go(a,was[0],'rotate(2deg)','translateX(58px) rotate(8deg)',0,2);go(b,was[1],'rotate(1.5deg)','translateX(-10px) rotate(-.5deg)',1,1)}
+ else{go(b,was[1],'rotate(1.5deg)','translateX(-34px) rotate(-3deg)',1,3);go(a,was[0],a.matches(':hover')?'translateX(12px) rotate(7deg)':'rotate(6deg)','translateX(34px) rotate(8deg)',2,0)}}
+$('#myStrip').onclick=e=>shuffle(e.currentTarget.getAttribute('aria-pressed')!=='true');
+$('#strip').addEventListener('click',()=>shuffle(false),true);
+$('#wall').innerHTML=MY_PHOTOS.bench.map(pola).join('');
+$('#yard .yin').insertAdjacentHTML('beforeend',`<div class="field">${MY_PHOTOS.field.map(pola).join('')}</div>`);
+
 class Rover extends Bot{
  constructor(){super(rv.firstChild);this.L=0;this.v=[];this.on=0}
  build(){const sy=scrollY,W=document.documentElement.clientWidth,gut=parseFloat(getComputedStyle($('#contact')).paddingLeft),gx=s=>s>0?W-gut/2:gut/2,R=n=>{const r=n.getBoundingClientRect();return{t:r.top+sy,b:r.bottom+sy,x:r.left+r.width/2,w:r.width}};
