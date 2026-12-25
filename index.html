@@ -71,6 +71,8 @@ nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:20;hei
 
 
 /* music */
+/* links to Experience skip the space above its heading, so all the jobs fit on screen */
+#experience{scroll-margin-top:calc(-1*clamp(64px,8vw,96px))}
 #music{margin-top:48px;scroll-margin-top:84px}#music h3{font-size:var(--t6);letter-spacing:-.03em}
 .player{margin-top:24px;background:var(--deep);border-radius:var(--r2);padding:clamp(16px,2.4vw,32px);box-shadow:inset 0 2px 0 var(--line)}
 .player canvas{width:100%;display:block;aspect-ratio:128/30;border-radius:var(--r1);background:var(--deep)}
@@ -246,6 +248,8 @@ h1,.name{font-weight:800;letter-spacing:-.045em}h1{line-height:1.08}.name i{font
 .ideas{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,48px);margin-top:24px;align-items:start}
 .ideas label{display:block;font-weight:600;margin:0 0 4px}.ideas label+*{margin-bottom:16px}
 .ideas input,.ideas textarea{width:100%;font:var(--t3)/var(--lh) var(--body);color:var(--ink);background:#fff;border:2px solid var(--metal);border-radius:var(--r1);padding:12px;min-height:48px;resize:vertical;display:block}
+/* a scrollable box here makes Chrome draw the whole board at once, which froze scrolling. It only scrolls while someone is typing */
+#ideaT{resize:none}#ideaT:not(:focus){overflow:clip}
 .ideas .small{margin-top:12px;min-height:3em}
 .ideas :disabled{background:var(--lilac);border-color:var(--haze);color:var(--soft);cursor:not-allowed;resize:none}.ideas .tact:disabled{background:var(--haze);transform:none}
 /* three pieces with a seam between them: power rail, terminal strip with the centre channel, power rail */
@@ -467,7 +471,7 @@ const TOP5=[
 // top eats. dishes are the labels on the drawing. area and link are optional: leave them as '' to hide them. link can be a map or the place's website.
 const EATS=[
  {kind:'restaurant',d:'lunch',dishes:['crab fried rice','morning glory'],name:'The Lunch Lady of Saigon',area:'Toronto, ON',link:''},
- {kind:'cafe/matcha',d:'matcha',dishes:['strawberry matcha cream latte'],name:'I am a cake',area:'Toronto, ON',link:''},
+ {kind:'matcha',d:'matcha',dishes:['strawberry matcha cream latte'],name:'I am a cake',area:'Toronto, ON',link:''},
  {kind:'bakery',d:'croissant',dishes:['butter croissant'],name:'Tangssant Viennoiserie',area:'Toronto, ON',link:''}];
 // your Beli profile link (in the app, share your profile and copy the link). Hidden while empty.
 const BELI='https://beliapp.co/app/torroe';
@@ -600,7 +604,11 @@ function robot(p,{prop='None',col='White',ex=0,ey=0}={}){
 const ballArt=(x,y,r)=>`<g transform="translate(${x} ${y}) scale(${r/20})"><circle r="20" fill="#fff"/><path d="M0 0L-5 -19A20 20 0 0 1 19 -6Q10 -8 0 0M0 0L19 7A20 20 0 0 1 -2 20Q4 10 0 0M0 0L-14 14A20 20 0 0 1 -17 -10Q-10 -4 0 0" fill="${M}"/><circle r="20" fill="none" stroke="${K}" stroke-width="3.6"/><path d="M0 0Q10 -8 19 -6M0 0Q4 10 -2 20M0 0Q-10 -4 -17 -10" fill="none" stroke="${K}" stroke-width="2.6"/></g>`;
 class Bot{
  constructor(node,o={}){this.n=node;this.o={prop:'None',col:'White',ex:0,ey:0,...o};this.c={...BASE};this.draw()}
- draw(){this.n.innerHTML=robot(this.c,this.o)}
+ // the drawing is built once, then only the values that changed are updated. Rebuilding it every frame made scrolling stutter
+ draw(){const vals=[],h=robot(this.c,this.o),form=h.replace(/="([^"]*)"/g,(m,x)=>(vals.push(x),'='));
+  if(form===this.form)vals.forEach((x,i)=>{if(x!==this.vals[i])this.attrs[i].value=x});
+  else{this.n.innerHTML=h;this.form=form;this.attrs=[...this.n.querySelectorAll('*')].flatMap(e=>[...e.attributes])}
+  this.vals=vals}
  pose(k){const a=this.c,b={...BASE,...POSE[k]},mix=(u,v,t)=>Array.isArray(v)?v.map((z,i)=>u[i]+(z-u[i])*t):u+(v-u)*t;this.k=k;cancelAnimationFrame(this.f);
   if(still){this.c=b;return this.draw()}
   const t0=performance.now(),run=n=>{const x=Math.min(1,(n-t0)/420),e=1+2.2*(x-1)**3+1.2*(x-1)**2;this.c={...b};for(const q in BASE)this.c[q]=mix(a[q],b[q],e);this.draw();if(x<1)this.f=requestAnimationFrame(run)};this.f=requestAnimationFrame(run)}
@@ -907,7 +915,7 @@ class Rover extends Bot{
  build(){const sy=scrollY,W=document.documentElement.clientWidth,gut=parseFloat(getComputedStyle($('#contact')).paddingLeft),gx=s=>s>0?W-gut/2:gut/2,R=n=>{const r=n.getBoundingClientRect();return{t:r.top+sy,b:r.bottom+sy,x:r.left+r.width/2,w:r.width}};
   const v=[],add=(x,y,t,p)=>{const q=v[v.length-1];t=q?Math.max(t,q.t+30):t;v.push({x,y,t,p,l:q?q.l+Math.abs(x-q.x)+Math.abs(y-q.y):0})};let s=1;
   const e=R($('#experience'));add(gx(1),e.t,e.t-40);this.y0=e.t-40;
-  const ps=[...document.querySelectorAll('.perch')];ps.forEach((n,i)=>{const r=R(n),f=r.b-3,sec=R(n.closest('section,footer'));const Y=n.closest('.yard')?innerHeight*.37:0;add(gx(s),f,f-150-Y);add(r.x,f,f-20-Y,n);add(r.x,f,f+innerHeight*.36-Y*.9,n);if(i===ps.length-1)return;const nx=ps[i+1].closest('section,footer')===n.closest('section,footer');add(gx(s),f,f+innerHeight*.36+130-Y);if(nx)return;const b=sec.b-(n.closest('.yard')?14:34);add(gx(s),b,b-60-Y);if(i%2===0||s<0){s=-s;add(gx(s),b,b+190-Y)}});
+  const ps=[...document.querySelectorAll('.perch')];this.pw=new Map(ps.map(n=>[n,n.offsetWidth]));ps.forEach((n,i)=>{const r=R(n),f=r.b-3,sec=R(n.closest('section,footer'));const Y=n.closest('.yard')?innerHeight*.37:0;add(gx(s),f,f-150-Y);add(r.x,f,f-20-Y,n);add(r.x,f,f+innerHeight*.36-Y*.9,n);if(i===ps.length-1)return;const nx=ps[i+1].closest('section,footer')===n.closest('section,footer');add(gx(s),f,f+innerHeight*.36+130-Y);if(nx)return;const b=sec.b-(n.closest('.yard')?14:34);add(gx(s),b,b-60-Y);if(i%2===0||s<0){s=-s;add(gx(s),b,b+190-Y)}});
   const tm=document.documentElement.scrollHeight-innerHeight*.4-30,te=v[v.length-1].t,t0=tm-650;if(te>tm)for(const q of v)if(q.t>t0)q.t=t0+(q.t-t0)*(tm-t0)/(te-t0);
   this.v=v;this.gw=Math.max(34,Math.min(62,gut));this.H=R($('#contact')).b;
   const road=$('#road');road.style.height=$('#lane0').style.height=this.H+'px';const P2=v.filter((p,i)=>!i||p.x!==v[i-1].x||p.y!==v[i-1].y);let d=`M${P2[0].x} ${P2[0].y}`;
@@ -915,12 +923,13 @@ class Rover extends Bot{
   road.firstChild.innerHTML=`<path d="${d}" fill="none" stroke="#a98bff" stroke-width="4" stroke-linejoin="round"/>`+v.filter((p,i)=>p.p&&v[i-1].p!==p.p).map(p=>`<ellipse cx="${p.x}" cy="${p.y}" rx="30" ry="6" fill="#a98bff"/>`).join('');this.go()}
  want(){const t=scrollY+innerHeight*.6,v=this.v;if(t<=v[0].t)return 0;for(let i=1;i<v.length;i++)if(t<v[i].t){const a=v[i-1],b=v[i];return a.l+(b.l-a.l)*(t-a.t)/(b.t-a.t)}return v[v.length-1].l}
  at(L){const v=this.v;let i=1;while(i<v.length-1&&v[i].l<=L)i++;const a=v[i-1],b=v[i],k=b.l>a.l?Math.min(1,(L-a.l)/(b.l-a.l)):0;return{x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k,h:a.y===b.y}}
- go(){if(!this.run&&this.v.length){this.run=1;requestAnimationFrame(()=>this.step())}}
- step(){const T=this.want(),d=T-this.L;if(Math.abs(d)>2400||still)this.L=T-(still?0:Math.sign(d)*500);const m=T-this.L;this.L+=Math.abs(m)<1?m:Math.sign(m)*Math.min(Math.abs(m)*.12+.6,Math.abs(m),46);
+ go(){if(!this.run&&this.v.length){this.run=1;this.pt=0;requestAnimationFrame(t=>this.step(t))}}
+ // k is how many 60ths of a second have passed, so he walks at the same speed on every screen. He glides every frame, but his arms and legs redraw about 30 times a second
+ step(t){const k=this.pt?Math.min(4,(t-this.pt)/16.67):1;this.pt=t;const T=this.want(),d=T-this.L;if(Math.abs(d)>2400||still)this.L=T-(still?0:Math.sign(d)*500);const m=T-this.L;this.L+=Math.abs(m)<1?m:Math.sign(m)*Math.min(Math.abs(m)*(1-.88**k)+.6*k,Math.abs(m),46*k);
   const p=this.at(this.L);let near=null,nd=1e9;for(const q of this.v)if(q.p){const z=Math.abs(q.l-this.L);if(z<nd){nd=z;near=q}}
-  const pw=near.p.offsetWidth,z=Math.max(0,1-nd/170),w=this.gw+(pw-this.gw)*z;rv.style.width=w+'px';rv.style.transform=`translate(${p.x-w/2}px,${p.y-w*1.115}px)`;rv.style.visibility=scrollY+innerHeight*.6<this.y0+20?'hidden':'visible';
+  const pw=this.pw.get(near.p),z=Math.max(0,1-nd/170),w=Math.round(this.gw+(pw-this.gw)*z);rv.style.width=w+'px';rv.style.transform=`translate(${p.x-w/2}px,${p.y-w*1.115}px)`;rv.style.visibility=scrollY+innerHeight*.6<this.y0+20?'hidden':'visible';
   const prop=near.p.dataset.prop&&nd<500?near.p.dataset.prop:'None';if(prop!==this.o.prop)this.set({prop});
-  if(Math.abs(T-this.L)>1.5){this.idle=null;rv.classList.remove('nod');cancelAnimationFrame(this.f);const s=Math.sin(this.L/11);this.c=p.h?{...BASE,ht:Math.sign(m)*4,by:-Math.abs(s)*4,lf:86+s*15,rf:114-s*15,l:[46+s*10,168],r:[154+s*10,168],eye:'open'}:{...BASE,...POSE.Hang};this.o.ex=p.h?Math.sign(m)*7:0;this.o.ey=p.h?0:Math.sign(m)*4;this.draw();requestAnimationFrame(()=>this.step())}
+  if(Math.abs(T-this.L)>1.5){this.idle=null;rv.classList.remove('nod');cancelAnimationFrame(this.f);const s=Math.sin(this.L/11);this.c=p.h?{...BASE,ht:Math.sign(m)*4,by:-Math.abs(s)*4,lf:86+s*15,rf:114-s*15,l:[46+s*10,168],r:[154+s*10,168],eye:'open'}:{...BASE,...POSE.Hang};this.o.ex=p.h?Math.sign(m)*7:0;this.o.ey=p.h?0:Math.sign(m)*4;if(t-(this.dt||0)>30){this.dt=t;this.draw()}requestAnimationFrame(t=>this.step(t))}
   else{this.run=0;const k=nd<4?near.p.dataset.k:p.h?'Stand':'Hang';if(this.idle!==k){this.idle=k;this.o.ex=this.o.ey=0;this.pose(k);rv.classList.toggle('nod',prop==='Headphones'&&nd<4)}}}
  brief(k){if(this.run)return;this.pose(k);clearTimeout(this.bt);this.bt=setTimeout(()=>{if(!this.run)this.pose(this.idle||'Stand')},k==='Guitar'?1600:520)}}
 const rover=new Rover();rover.build();new ResizeObserver(()=>rover.build()).observe(document.body);document.fonts?.ready.then(()=>rover.build());
