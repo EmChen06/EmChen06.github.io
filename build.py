@@ -227,12 +227,32 @@ page_file.write_text(page, encoding="utf-8")
 
 head, sep, body = page.partition("</style>")
 assert sep, "no </style> found in emilee-chen.html"
+SITE = "https://emchen06.github.io/"
+NAME = "Emilee Chen, Embedded and Firmware Developer"
+ABOUT = "Computer Engineering at the University of Waterloo. Come see my internships, my projects, and a small robot named Ohmie."
+# the tab icon, the search result text, and the card people see when the link is shared
+SHARE = f"""<meta name="description" content="{ABOUT}">
+<link rel="canonical" href="{SITE}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="touch-icon.png">
+<meta name="theme-color" content="#dcd1ff">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{SITE}">
+<meta property="og:title" content="{NAME}">
+<meta property="og:description" content="{ABOUT}">
+<meta property="og:image" content="{SITE}preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hey, I'm Emilee. A small white robot waves from inside a purple photobooth.">
+<meta name="twitter:card" content="summary_large_image">"""
+
 (here / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>body{{margin:0}}[hidden]{{display:none!important}}</style>
+{SHARE}
 {head}{sep}
 </head>
 <body>
