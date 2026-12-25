@@ -3,3 +3,4 @@ reference/
 backend/.wrangler/
 backend/.dev.vars
 node_modules/
+writing/photos/

@@ -1,12 +1,208 @@
-"""Wrap emilee-chen.html into a standalone index.html. Run: py build.py"""
+"""Build the site. Run: py build.py
+
+1. Reads your stories from writing/experience.md and writing/projects.md
+2. Makes web-sized copies of the photos they use, in photos/ (location data removed)
+3. Puts both into emilee-chen.html, then wraps that into index.html
+"""
+import json, os, re, shutil, subprocess, sys
+from html import escape
 from pathlib import Path
 
 here = Path(__file__).parent
-src = (here / "emilee-chen.html").read_text(encoding="utf-8")
-head, sep, body = src.partition("</style>")
-assert sep, "no </style> found in emilee-chen.html"
+page_file = here / "emilee-chen.html"
+notes = []  # things to tell the person at the end
 
-page = f"""<!doctype html>
+
+def inline(t):
+    t = escape(t, quote=True).replace("\n", "<br>")
+    t = re.sub(r"\[([^\]]+)\]\(((?:https?://|mailto:)[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    return re.sub(r"(?<![\w*])\*([^*\s](?:[^*]*[^*\s])?)\*(?![\w*])", r"<i>\1</i>", t)
+
+
+def to_html(lines):
+    """Paragraphs, '- ' points and '## ' headings. A heading with nothing under it is left out."""
+    out, kind, heading = [], None, None
+    for raw in lines:
+        line = raw.strip()
+        point = re.match(r"[-*+]\s+(.*)", line)
+        if line.startswith("##"):
+            heading, kind = line.lstrip("#").strip(), None
+            continue
+        if not line:
+            kind = None
+            continue
+        if heading:
+            out.append(["h3", [heading]])
+            heading = None
+        if point:
+            if out and out[-1][0] == "ul":
+                out[-1][1].append(point[1])
+            else:
+                out.append(["ul", [point[1]]])
+            kind = "ul"
+        elif kind:  # carries on from the line above
+            out[-1][1][-1] += ("\n" if kind == "p" else " ") + line
+        else:
+            out.append(["p", [line]])
+            kind = "p"
+    return "".join(
+        "<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>" if tag == "ul" else f"<{tag}>{inline(items[0])}</{tag}>"
+        for tag, items in out)
+
+
+def read_stories(page):
+    ids = {n.lower(): i for i, n in re.findall(r"\{id:'([^']+)',d:'[^']+',n:'([^']+)'", page)}
+    stories = {}
+    for name in ("experience.md", "projects.md"):
+        f = here / "writing" / name
+        if not f.exists():
+            notes.append(f"writing/{name} is missing, so its stories were skipped.")
+            continue
+        text = re.sub(r"<!--(?:(?!<!--).)*?-->", "", f.read_text(encoding="utf-8-sig"), flags=re.S)
+        for left in re.findall(r"<!--[^\n]*", text):  # a note that was never closed would hide everything after it
+            notes.append(f'{name}: this note needs "-->" at its end: {left[:60]}...')
+        text = re.sub(r"<!--[^\n]*", "", text)
+        for part in re.split(r"^# +", text, flags=re.M)[1:]:
+            title, _, body = part.partition("\n")
+            title = title.strip()
+            if title.lower() not in ids:
+                notes.append(f'{name}: "# {title}" doesn\'t match a job or project, so it was skipped.')
+                continue
+            pics, emojis = [], []
+            as_pic = lambda cap, path: {"cap": cap.strip(), "file": re.split(r"[\\/]", path.strip())[-1].replace("%20", " ")}
+            lines = []
+            for line in body.splitlines():
+                own_line = r"!\[([^\]]*)\]\((.*?)\)(?=\s*(?:$|!\[))"  # file names may contain brackets
+                if line.strip().startswith("![") and not re.sub(own_line, "", line).strip():
+                    pics += [as_pic(*m) for m in re.findall(own_line, line)]
+                    continue
+                # a picture in the middle of a sentence becomes a small emoji
+                def emoji(m):
+                    emojis.append(as_pic(m[1], m[2]))
+                    return f"\x01{len(emojis) - 1}\x01"
+                lines.append(re.sub(r"!\[([^\]]*)\]\(([^)]*)\)", emoji, line))
+            body = "\n".join(lines)
+            # projects: text between the name and the first ## heading is the description under the title
+            one = ""
+            if name == "projects.md" and re.search(r"^##", body, flags=re.M):
+                one, body = re.split(r"^(?=##)", body, maxsplit=1, flags=re.M)
+                one = inline(" ".join(one.split()))
+            if "\u2014" in one + body + "".join(p["cap"] for p in pics):
+                notes.append(f"{name}: {title} has a long dash (\u2014). You keep those off the site.")
+            html = to_html(body.splitlines())
+            if html or pics or one:
+                stories[ids[title.lower()]] = {"one": one, "html": html, "ph": pics, "emoji": emojis}
+    return stories
+
+
+# Windows' own image tools, so nothing needs installing. Redrawing drops location and other hidden data.
+SHRINK = r"""
+$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Drawing
+$jpg=[Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
+$q=New-Object Drawing.Imaging.EncoderParameters 1; $q.Param[0]=New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality),([long]84)
+foreach($job in $env:PHOTO_JOBS -split '\|'){ $src,$dst=$job -split '\*'
+ try { $i=[Drawing.Image]::FromFile($src)
+  if($i.PropertyIdList -contains 274){ $o=[int]$i.GetPropertyItem(274).Value[0]; $turn=@{3='Rotate180FlipNone';6='Rotate90FlipNone';8='Rotate270FlipNone'}[$o]; if($turn){$i.RotateFlip($turn)} }
+  $k=[Math]::Min(1.0,1600/[Math]::Max($i.Width,$i.Height)); $w=[int]($i.Width*$k); $h=[int]($i.Height*$k)
+  $b=New-Object Drawing.Bitmap $w,$h; $g=[Drawing.Graphics]::FromImage($b); $g.Clear([Drawing.Color]::White); $g.InterpolationMode='HighQualityBicubic'; $g.PixelOffsetMode='HighQuality'
+  $g.DrawImage($i,(New-Object Drawing.Rectangle 0,0,$w,$h)); $b.Save($dst,$jpg,$q); $g.Dispose(); $b.Dispose(); $i.Dispose(); "$w $h" } catch { 'bad' } }
+"""
+
+
+def video_size(src):
+    """Width and height from an MP4, or None if it can't be used as it is."""
+    data = src.read_bytes()
+    if b"\xa9xyz" in data or b"location.ISO6709" in data:
+        notes.append(f"{src.name} has location data in it, so it was left out. Ask Claude to clean it.")
+        return None
+    at = data.find(b"avc1", data.find(b"stsd"))
+    if at < 0:
+        notes.append(f"{src.name} isn't an MP4 that every browser can play. Ask Claude to convert it.")
+        return None
+    return int.from_bytes(data[at + 28:at + 30], "big"), int.from_bytes(data[at + 30:at + 32], "big")
+
+
+def add_photos(stories):
+    originals = {p.name.lower(): p for p in (here / "writing" / "photos").glob("*") if p.is_file()}
+    names, taken = {}, set()  # original -> web name
+    for story in stories.values():
+        for group, pic in [(g, p) for g in ("ph", "emoji") for p in list(story[g])]:
+            src = originals.get(pic["file"].lower())
+            stray = here / "photos" / pic["file"]
+            if not src and pic["file"] and stray.is_file():  # put straight into photos/: keep the original with the others
+                src = originals[pic["file"].lower()] = here / "writing" / "photos" / pic["file"]
+                shutil.copy2(stray, src)
+                notes.append(f"Copied {pic['file']} into writing/photos, where originals go.")
+            if src and src.suffix.lower() == ".mp4" and group == "ph":
+                size = video_size(src)
+                if size:
+                    (here / "photos").mkdir(exist_ok=True)
+                    web = re.sub(r"[^a-z0-9]+", "-", src.stem.lower()).strip("-") + ".mp4"
+                    shutil.copyfile(src, here / "photos" / web)
+                    del pic["file"]
+                    pic.update(src=f"photos/{web}", w=size[0], h=size[1])
+                else:
+                    story["ph"].remove(pic)
+                continue
+            if not src:
+                notes.append(f"Photo not found in writing/photos: {pic['file'] or '(no file name) ' + pic['cap']}")
+                story[group].remove(pic) if group == "ph" else pic.update(src="")
+                continue
+            if src not in names:
+                slug = base = re.sub(r"[^a-z0-9]+", "-", src.stem.lower()).strip("-") or "photo"
+                n = 2
+                while slug in taken:
+                    slug, n = f"{base}-{n}", n + 1
+                names[src] = slug
+                taken.add(slug)
+            pic["src"] = f"photos/{names[src]}.jpg"
+    if names:
+        (here / "photos").mkdir(exist_ok=True)
+        # | and * can't appear in Windows file names, so they are safe separators
+        jobs = "|".join(f"{s}*{here / 'photos' / (n + '.jpg')}" for s, n in names.items())
+        run = subprocess.run(["powershell", "-NoProfile", "-Command", SHRINK], env={**os.environ, "PHOTO_JOBS": jobs}, capture_output=True, text=True)
+        sizes = run.stdout.split("\n")[:len(names)]
+        if run.returncode or len(run.stdout.split("\n")) <= len(names):
+            sys.exit("Couldn't prepare the photos, so the page was not changed.\n" + run.stderr)
+        size = {f"photos/{n}.jpg": z.strip() for n, z in zip(names.values(), sizes)}
+        for story in stories.values():
+            for pic in story["emoji"]:
+                if size.get(pic["src"]) == "bad":
+                    notes.append(f"Couldn't open {pic['file']}. Save it as a JPG or PNG.")
+                    pic["src"] = ""
+            for pic in list(story["ph"]):
+                if pic["src"].endswith(".mp4"):
+                    continue
+                if size[pic["src"]] == "bad":
+                    notes.append(f"Couldn't open {pic['file']}. Save it as a JPG or PNG (iPhone HEIC photos need converting).")
+                    story["ph"].remove(pic)
+                    continue
+                pic["w"], pic["h"] = map(int, size[pic["src"]].split())
+                del pic["file"]
+    kept = {p["src"] for s in stories.values() for p in s["ph"] + s["emoji"]}
+    for story in stories.values():
+        emojis = story.pop("emoji")
+        show = lambda m: f'<img class="emo" src="{emojis[int(m[1])]["src"]}" alt="{escape(emojis[int(m[1])]["cap"])}">' if emojis[int(m[1])]["src"] else ""
+        for key in ("one", "html"):
+            story[key] = re.sub("\x01(\\d+)\x01", show, story[key])
+    for f in (here / "photos").glob("*"):
+        if f"photos/{f.name}" not in kept:
+            notes.append(f"photos/{f.name} isn't used by a story. If you don't want it public, delete it.")
+
+
+sys.stdout.reconfigure(encoding="utf-8")
+page = page_file.read_text(encoding="utf-8")
+stories = read_stories(page)
+add_photos(stories)
+data = json.dumps(stories, ensure_ascii=False, indent=1).replace("</", "<\\/")
+page, n = re.subn(r"(/\* STORIES START.*?\*/\n).*?(\n/\* STORIES END \*/)", lambda m: f"{m[1]}const STORIES={data};{m[2]}", page, flags=re.S)
+assert n == 1, "The STORIES block is missing from emilee-chen.html"
+page_file.write_text(page, encoding="utf-8")
+
+head, sep, body = page.partition("</style>")
+assert sep, "no </style> found in emilee-chen.html"
+(here / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -18,6 +214,8 @@ page = f"""<!doctype html>
 {body.strip()}
 </body>
 </html>
-"""
-(here / "index.html").write_text(page, encoding="utf-8")
-print("Wrote index.html")
+""", encoding="utf-8")
+
+print("Wrote index.html. Stories in: " + (", ".join(k for k, v in stories.items() if v["html"]) or "none yet"))
+for note in notes:
+    print("  ! " + note)

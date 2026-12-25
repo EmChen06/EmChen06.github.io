@@ -7,3 +7,4 @@ exclude:
   - README.md
   - CLAUDE.md
   - reference
+  - writing
