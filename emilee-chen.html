@@ -67,6 +67,8 @@ nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:20;hei
 /* music */
 /* links to Experience skip the space above its heading, so all the jobs fit on screen */
 #experience{scroll-margin-top:calc(-1*clamp(64px,8vw,96px))}
+/* above Ohmie's lane, so he walks behind the photos; clicks still reach him between things */
+#music{z-index:5;pointer-events:none}#music :is(h3,p,.pile,.player){pointer-events:auto}
 #music{margin-top:48px;scroll-margin-top:84px}#music h3{font-size:var(--t6);letter-spacing:-.03em}
 .player{margin-top:24px;background:var(--deep);border-radius:var(--r2);padding:clamp(16px,2.4vw,32px);box-shadow:inset 0 2px 0 var(--line)}
 .player canvas{width:100%;display:block;aspect-ratio:128/30;border-radius:var(--r1);background:var(--deep)}
@@ -241,7 +243,6 @@ h1,.name{font-weight:800;letter-spacing:-.045em}h1{line-height:1.08}.name i{font
 /* top five */
 .tracks button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center}
 .tracks button>u{text-decoration:none;font-weight:700;font-size:var(--t4);color:var(--violet)}
-.tracks .now u{width:12px;height:12px;border-radius:50%;background:var(--metal)}.tracks .live u{background:var(--haze)}
 
 /* outside */
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 64px}
@@ -320,7 +321,6 @@ h1,h2,h3,legend,label,.tact,.tabs,.opts,.who2 strong,.chip a,.name,.spec dt,.pla
 /* visible progress on anything that takes a moment */
 .tact.busy{position:relative;overflow:hidden;pointer-events:none}.tact.busy::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--violet);transform-origin:left;animation:load var(--t,1.2s) linear both}
 @keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.skel{display:inline-block;width:11em;max-width:100%;height:14px;border-radius:var(--r1);background:var(--line);animation:wait 1s var(--ease) infinite alternate}@keyframes wait{to{opacity:.45}}
 @media(max-width:560px){.yard .cap,.yard .tip{font-size:48px}.yard .ct{font-size:var(--t5)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* option chips: one row. The pick turns white at once, hovered or not, with a small squeeze (see squish) */
@@ -340,16 +340,21 @@ h1,h2,h3,legend,label,.tact,.tabs,.opts,.who2 strong,.chip a,.name,.spec dt,.pla
 .mystrip:hover{transform:translateX(12px) rotate(7deg)}.mystrip[aria-pressed=true]{z-index:2;transform:rotate(2deg)}.mystrip:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 .pola{margin:0;position:relative;background:#fff;padding:8px 8px 4px;box-shadow:4px 5px 0 var(--haze);transform:rotate(-3deg);transition:transform var(--base) var(--ease)}
 .pola.wide{width:156px}.pola.tall{width:120px}.pola.wide .ph{aspect-ratio:4/3}.pola.tall .ph{aspect-ratio:3/4}
-.pola figcaption{font:400 var(--p1)/var(--lh2) var(--pen);color:var(--ink);text-align:center;padding:4px 0;overflow-wrap:anywhere}
+.pola figcaption,.pola .cp1{display:block;font:400 var(--p1)/var(--lh2) var(--pen);color:var(--ink);text-align:center;padding:4px 0;overflow-wrap:anywhere}
 .pola:hover{transform:rotate(-1deg)}
-.wall{position:absolute;right:190px;top:-34px;display:flex;align-items:flex-start;gap:24px}.head>.wall{padding:0}
+.wall .tall{width:136px}.wall{position:absolute;right:190px;top:-34px;display:flex;align-items:flex-start;gap:24px}.head>.wall{padding:0}
 .wall .pola:nth-child(even){transform:rotate(4deg);margin-top:-14px}.wall .pola:nth-child(even):hover{transform:rotate(2deg)}
 .wall .pola::before{content:"";position:absolute;left:50%;top:-9px;width:52px;height:18px;margin-left:-26px;background:var(--violet);opacity:.75;transform:rotate(-2deg)}
 .field{position:absolute;left:35%;bottom:7%;z-index:2;display:flex;gap:16px}.field .pola{transform:rotate(-7deg);box-shadow:5px 6px 0 var(--press)}.field .pola:hover{transform:rotate(-5deg)}.field .pola.wide{width:clamp(100px,11.5vw,156px)}.field .pola.tall{width:clamp(80px,9vw,120px)}
-@media(max-width:1000px){.wall .pola:first-child{display:none}}
-@media(max-width:700px){.wall{display:none}}
+/* three polaroids in a pile: press to flip through them. They sit almost on top of each other, so only edges of the back two show */
+.pile{position:relative;isolation:isolate;flex:none;width:224px;height:240px;margin:0 auto 0 24px}
+.pile .pola{appearance:none;border:0;cursor:pointer;position:absolute;--r:2deg;transform:rotate(var(--r))}.pile .pola:hover{transform:translateY(-4px) rotate(var(--r))}
+.pile .wide{width:176px;left:22px;top:42px}.pile .tall{width:140px;left:20px;top:2px;--r:-5deg}.pile .tall:last-child{left:60px;top:0;--r:5deg}.pile .tall .cp1{margin:0 -6px}
+@media(max-width:1000px){.wall .pola:first-child{display:none}.field{left:29%}}
+@media(max-width:700px){.wall{display:none}.field .pola{padding:4px 4px 0}.field .pola.wide{width:78px}.field .pola.tall{width:62px}.field .pola figcaption{font-size:var(--t2);padding:2px 0 4px}
+ .head:has(.pile){flex-wrap:wrap}.head:has(.pile)>div:first-child{flex:1 1 0}.pile{order:-1;margin:0 calc(100% - 224px) 0 0}}
 @media(max-width:560px){.mystrip{position:relative;left:0;top:0;order:2;width:94%;margin:-6px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 8px;transform:rotate(-1.2deg)}.mystrip:hover,.mystrip[aria-pressed=true]{transform:rotate(-1.2deg);z-index:auto}.mystrip .cp1{grid-column:1/-1;padding:0 0 4px}
- .strips{display:flex;flex-direction:column}.field{left:36%;bottom:5%}.field .pola{padding:4px 4px 0}.field .pola.wide{width:78px}.field .pola.tall{width:62px}.field .pola figcaption{font-size:var(--t2);padding:2px 0 4px}}
+ .strips{display:flex;flex-direction:column}.field{left:28%;bottom:5%}}
 @media(prefers-reduced-motion:reduce){.pola,.mystrip,.ph img,.ph::after{transition:none!important}}
 /* top eats: three plates on a counter */
 #eats{margin-top:64px}#eats h3{font-size:var(--t6);letter-spacing:-.03em}
@@ -429,10 +434,10 @@ a.dish:hover svg{transform:translateY(-4px)}a.dish:hover b{text-decoration:under
     </div>
   </div></div>
   <div style="padding-left:var(--gl);padding-right:var(--gr)"><div class="wrap" id="music">
-    <div class="head"><div><h3>Oh and I'm always listening to music</h3><p class="lead">Joji has been my #1 for 5 years</p></div><span class="perch" data-k="Stand" data-prop="Headphones"></span></div>
+    <div class="head"><div><h3>Oh and I'm always listening to music</h3><p class="lead">Joji has been my #1 for 5 years</p></div><div class="pile" id="pile"></div><span class="perch" data-k="Stand" data-prop="Headphones"></span></div>
     <div class="player dark"><div class="deck">
       <div class="panelL"><canvas id="led" width="1280" height="300" role="img" aria-label="LED display showing the selected song"></canvas>
-        <div class="dial" id="dial"><button class="knob" id="knob" role="slider" aria-label="Song" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><span></span></button></div></div>
+        <div class="dial" id="dial"><button class="knob" id="knob" role="slider" aria-label="Song" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span></span></button></div></div>
       <div class="tracks" id="tracks"></div>
     </div></div>
   </div></div>
@@ -471,14 +476,12 @@ a.dish:hover svg{transform:translateY(-4px)}a.dish:hover b{text-decoration:under
 <script>
 {
 /* ============ THINGS TO EDIT ============ */
-// Live "now playing": put your Last.fm username and API key here.
-const LASTFM={user:'',key:''};
 // contact icons at the bottom of the page. One with an empty link stays hidden.
 const LINKS={Email:'mailto:e265chen@uwaterloo.ca',LinkedIn:'https://www.linkedin.com/in/emilee-chen-3b4246249/',GitHub:'https://github.com/EmChen06',Devpost:'https://devpost.com/EmChen06'};
 const TOP5=[
  {t:'Blah Blah',a:'Joji'},
  {t:'Lithonia',a:'Childish Gambino'},
- {t:'Tears',a:'Rich Brian'},
+ {t:'Tear',a:'Rich Brian'},
  {t:'Treasure In The Hills',a:'Leon Thomas'},
  {t:'Someone I Never Had',a:'Rocco'}];
 // top eats. dishes are the labels on the drawing. area and link are optional: leave them as '' to hide them. link can be a map or the place's website.
@@ -495,13 +498,15 @@ const IDEAS=[
  {t:'a friend. any friend',by:'Ohmie'},
  {t:'an umbrella (i rust)',by:'Ohmie'},
  {t:'a smaller robot to do my chores',by:'Ohmie'}];
-// my own photos. Put the image files next to this page and write their names in src, like src:'friends.jpg'.
+// my own photos. Fill them in writing/photos.md, which build.py puts into these spots by shape. Put the image files next to this page and write their names in src, like src:'friends.jpg'.
 // strip: four photos, landscape 4:3. Polaroids: shape is 'portrait' (3:4) or 'landscape' (4:3). Photos are cropped to fit.
 const MY_PHOTOS={
  strip:[{src:'',alt:''},{src:'',alt:''},{src:'',alt:''},{src:'',alt:''}],
  stripCaption:'your caption',
  bench:[{shape:'landscape',src:'',alt:'',cap:'your caption'},{shape:'portrait',src:'',alt:'',cap:'your caption'}],
- field:[{shape:'landscape',src:'',alt:'',cap:'your caption'}]};
+ // three polaroids by the music heading, in the order they flip through. The first one starts on top
+ music:[{shape:'landscape',src:'',alt:'',cap:'your caption'},{shape:'portrait',src:'',alt:'',cap:'your caption'},{shape:'portrait',src:'',alt:'',cap:'your caption'}],
+ field:[{shape:'portrait',src:'',alt:'',cap:'your caption'}]};
 // the longer story and photos for each project and job live in writing/projects.md and writing/experience.md, not here. pts and li only show until a story is written.
 const PROJECTS=[
  {id:'stillpoint',d:'band',n:'StillPoint',tag:'in progress',sp:['Still','point'],one:'A wrist-worn sleep and recovery band that measures what wearables actually measure: light through skin. I\u2019m writing the sensor drivers and signal chain myself, because \u201cheart rate\u201d is easy to print and hard to earn.',
@@ -598,6 +603,90 @@ const STORIES={
   "one": "We all got ONE MORE REP in us, especially when you can watch reels at the same time.",
   "html": "<h3>What inspired it<\/h3><p>We needed a way to motivate ourselves at the gym. When you don&#x27;t have a gym buddy shouting at you for &quot;just one more,&quot; there really isn&#x27;t a reason to finish that last rep. So why not solve this issue by <strong>scrolling reels<\/strong>? Oh yea and if you don&#x27;t finish the last rep, it plays an unskippable ad.<\/p><h3>What we did<\/h3><ul><li>An ESP8266 and an MPU6050 motion sensor sit on a wristband and <strong>track each rep<\/strong>.<\/li><li>Every rep scrolls to the <strong>next reel<\/strong>, so the feed becomes the reason to do one more.<\/li><li>When you pause on any rep, it starts playing an <strong>unskippable ad<\/strong> that only goes away when you finish the rep<\/li><\/ul>",
   "ph": []
+ },
+ "@strip": {
+  "one": "me & friends!",
+  "html": "",
+  "ph": [
+   {
+    "cap": "",
+    "src": "photos/spongebob.jpg",
+    "w": 700,
+    "h": 525
+   },
+   {
+    "cap": "",
+    "src": "photos/after-exam.jpg",
+    "w": 700,
+    "h": 525
+   },
+   {
+    "cap": "",
+    "src": "photos/fwends.jpg",
+    "w": 700,
+    "h": 525
+   },
+   {
+    "cap": "",
+    "src": "photos/engday.jpg",
+    "w": 700,
+    "h": 525
+   }
+  ]
+ },
+ "@bench": {
+  "one": "",
+  "html": "",
+  "ph": [
+   {
+    "cap": "getting goose points @ HTN",
+    "src": "photos/hackthenorth.jpg",
+    "w": 700,
+    "h": 525
+   },
+   {
+    "cap": "snowboarding for the 1st time",
+    "src": "photos/snowboarding.jpg",
+    "w": 525,
+    "h": 700
+   }
+  ]
+ },
+ "@music": {
+  "one": "",
+  "html": "",
+  "ph": [
+   {
+    "cap": "concert for my fav artist",
+    "src": "photos/joji.jpg",
+    "w": 700,
+    "h": 525
+   },
+   {
+    "cap": "post joji concert",
+    "src": "photos/post-joji.jpg",
+    "w": 525,
+    "h": 700
+   },
+   {
+    "cap": "i had midterms right after",
+    "src": "photos/studying-at-joji.jpg",
+    "w": 525,
+    "h": 700
+   }
+  ]
+ },
+ "@field": {
+  "one": "",
+  "html": "",
+  "ph": [
+   {
+    "cap": "taking up mini-hoop",
+    "src": "photos/hooping.jpg",
+    "w": 525,
+    "h": 700
+   }
+  ]
  }
 };
 /* STORIES END */
@@ -834,29 +923,28 @@ $('#menu').innerHTML=EATS.map(q=>{const t=q.link?'a':'div',n=q.dishes||[];return
 if(BELI){$('#beli').href=BELI;$('#beli').innerHTML=art('fork')+'<span>See the rest on my Beli</span><i aria-hidden="true">go</i>';$('#beli').hidden=false}
 
 /* ---------- music ---------- */
-const NOW={t:LASTFM.user?'Checking\u2026':'[shows live once Last.fm is connected]',a:'',now:1};
-$('#dial').insertAdjacentHTML('beforeend',[0,1,2,3,4,5].map(n=>`<i style="transform:rotate(${n*60}deg) translateY(-94px)"></i>`).join(''));
-let sel=1,spin=1,touched=false,list=[NOW,...TOP5],dots=null,off=0,ledOn=false;const cv=$('#led'),cx=cv.getContext('2d'),COLS=128,ROWS=30;
-function word(){const q=list[sel],c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),f='16px DotGothic16, monospace',s=(q.now&&!q.a?'Not connected yet':(q.now?'Now: ':sel+'. ')+q.t+'  -  '+q.a)+'      ';x.font=f;const adv=[...s].map(q=>q===' '?6:Math.ceil(x.measureText(q).width)+1);c.width=Math.max(COLS,adv.reduce((a,b)=>a+b,0));c.height=18;x.font=f;x.textBaseline='top';let X=0;[...s].forEach((q,n)=>{x.fillText(q,X,1);X+=adv[n]});dots={w:c.width,d:x.getImageData(0,0,c.width,18).data};off=-26}
+// one knob stop per song, spread evenly around the dial
+const STEP=360/TOP5.length;
+$('#dial').insertAdjacentHTML('beforeend',TOP5.map((_,n)=>`<i style="transform:rotate(${n*STEP}deg) translateY(-94px)"></i>`).join(''));
+let sel=0,spin=0,list=TOP5,dots=null,off=0,ledOn=false;const cv=$('#led'),cx=cv.getContext('2d'),COLS=128,ROWS=30;
+function word(){const q=list[sel],c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),f='16px DotGothic16, monospace',s=(sel+1)+'. '+q.t+'  -  '+q.a+'      ';x.font=f;const adv=[...s].map(q=>q===' '?6:Math.ceil(x.measureText(q).width)+1);c.width=Math.max(COLS,adv.reduce((a,b)=>a+b,0));c.height=18;x.font=f;x.textBaseline='top';let X=0;[...s].forEach((q,n)=>{x.fillText(q,X,1);X+=adv[n]});dots={w:c.width,d:x.getImageData(0,0,c.width,18).data};off=-26}
 function led(t=0){const s=10;cx.fillStyle='#0c0d2e';cx.fillRect(0,0,1280,300);
  for(let i=0;i<COLS;i++){const bar=2+Math.round(4*Math.abs(Math.sin(i*.55+t*.0031)*Math.sin(i*.17-t*.0019))+3*Math.abs(Math.sin(i*1.3+t*.0053)));
   for(let j=0;j<ROWS;j++){let on=0;if(j<18&&dots)on=dots.d[(j*dots.w+(i+Math.max(0,Math.floor(off)))%dots.w)*4+3]>110?2:0;else if(j>19&&ROWS-j<=bar)on=1;
    cx.fillStyle=on===2?'#f2eeff':on?'#6a3de8':'#262b6b';cx.beginPath();cx.arc(i*s+5,j*s+5,on?4.2:3,0,7);cx.fill()}}}
 let last=0;function loop(t){if(!ledOn)return;if(t-last>55){last=t;off+=.7;led(t)}requestAnimationFrame(loop)}
 
-function pick(i,turn=0){sel=(i+list.length)%list.length;spin+=((turn+9)%6+6)%6-3;$('#knob span').style.transform=`rotate(${spin*60}deg)`;document.querySelectorAll('#dial i').forEach((d,n)=>d.classList.toggle('on',n===sel));const k=$('#knob'),q=list[sel];k.setAttribute('aria-valuenow',sel);k.setAttribute('aria-valuetext',q.t+(q.a?' by '+q.a:''));
+function pick(i,turn=0){const n=list.length,h=n>>1;sel=(i+n)%n;spin+=((turn+h)%n+n)%n-h;$('#knob span').style.transform=`rotate(${spin*STEP}deg)`;document.querySelectorAll('#dial i').forEach((d,n)=>d.classList.toggle('on',n===sel));const k=$('#knob'),q=list[sel];k.setAttribute('aria-valuenow',sel+1);k.setAttribute('aria-valuetext',q.t+' by '+q.a);
  document.querySelectorAll('#tracks button').forEach((b,n)=>b.setAttribute('aria-current',n===sel));word();led()}
-function rows(){$('#tracks').replaceChildren(...list.map((q,n)=>{const b=document.createElement('button'),r=document.createElement('u'),s=document.createElement('b'),a=document.createElement('span');if(q.now){b.className='now'+(q.live?' live':'');r.setAttribute('aria-label','Listening now')}else r.textContent=n;s.textContent=q.now?(q.live||!q.a?'Listening now: ':'Last played: ')+q.t:q.t;a.textContent=q.a;if(q.now&&LASTFM.user&&!q.a){const k=document.createElement('span');k.className='skel';s.textContent='';s.append(k)}b.append(r,s,a);b.onclick=()=>{touched=true;pick(n,n-sel)};return b}))}
-rows();pick(1);document.fonts?.load('16px DotGothic16','Blah Blah').then(()=>{word();led()}).catch(()=>{});
+$('#knob').setAttribute('aria-valuemax',list.length);
+$('#tracks').replaceChildren(...list.map((q,n)=>{const b=document.createElement('button'),r=document.createElement('u'),s=document.createElement('b'),a=document.createElement('span');r.textContent=n+1;s.textContent=q.t;a.textContent=q.a;b.append(r,s,a);b.onclick=()=>pick(n,n-sel);return b}));
+pick(0);document.fonts?.load('16px DotGothic16','Blah Blah').then(()=>{word();led()}).catch(()=>{});
 {const k=$('#knob');let a0=null,moved=0;const ang=e=>{const r=k.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*57.3};
  k.onpointerdown=e=>{a0=ang(e);moved=0;k.setPointerCapture(e.pointerId)};
- k.onpointermove=e=>{if(a0===null)return;let d=ang(e)-a0;d=((d+540)%360)-180;if(Math.abs(d)>=40){const s=Math.sign(d);a0+=s*60;moved=1;touched=true;pick(sel+s,s)}};
- k.onpointerup=k.onpointercancel=()=>{a0=null};k.onclick=()=>{if(!moved){touched=true;pick(sel+1,1)};moved=0};
- k.onkeydown=e=>{const s={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(s){e.preventDefault();touched=true;pick(sel+s,s)}}}
+ k.onpointermove=e=>{if(a0===null)return;let d=ang(e)-a0;d=((d+540)%360)-180;if(Math.abs(d)>=STEP*.67){const s=Math.sign(d);a0+=s*STEP;moved=1;pick(sel+s,s)}};
+ k.onpointerup=k.onpointercancel=()=>{a0=null};k.onclick=()=>{if(!moved)pick(sel+1,1);moved=0};
+ k.onkeydown=e=>{const s={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(s){e.preventDefault();pick(sel+s,s)}}}
 const ledSeen=new IntersectionObserver(([e])=>{const was=ledOn;ledOn=e.isIntersecting&&!still;if(ledOn&&!was)requestAnimationFrame(loop)});ledSeen.observe(cv);
-
-async function live(){try{const j=await(await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(LASTFM.user)}&api_key=${LASTFM.key}&format=json&limit=1`)).json(),q=[].concat(j.recenttracks.track)[0];if(!q||(NOW.t===q.name&&NOW.live===!!q['@attr']?.nowplaying))return;Object.assign(NOW,{t:q.name,a:q.artist['#text'],live:!!q['@attr']?.nowplaying});rows();pick(NOW.live&&!touched?0:sel)}catch{}}
-if(LASTFM.user&&LASTFM.key){live();setInterval(live,45000)}
 /* ---------- outside ---------- */
 seed=23;
 $('#yard').innerHTML=`<div class="yin"><svg viewBox="0 0 1300 500" role="group" aria-label="A sunny field with a guitar and a volleyball">
@@ -876,7 +964,15 @@ $('#yard').innerHTML=`<div class="yin"><svg viewBox="0 0 1300 500" role="group" 
 const act=(s,f)=>{const n=$(s);n.addEventListener('click',f);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})};
 let ac;const pluck=(f,when)=>{const sr=ac.sampleRate,n=Math.round(sr/f),b=ac.createBuffer(1,sr*1.8,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=i<n?Math.random()*2-1:(d[i-n]+d[i-n+1])*.4975;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=.13;s.connect(g).connect(ac.destination);s.start(when)};
 const CH=[[130.8,164.8,196,246.9,329.6],[110,164.8,196,261.6,329.6],[146.8,220,261.6,349.2],[98,146.8,196,246.9,349.2]];let ch=0;
-act('#gtr',()=>{const s=$('#str');s.classList.remove('twang');void s.getBoundingClientRect();s.classList.add('twang');try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();CH[ch++%4].forEach((f,i)=>pluck(f,ac.currentTime+i*.035))}catch{}rover.brief('Guitar')});
+// a browser needs a second to open the speakers, and notes played before then are lost. So the chord waits until sound is really coming out,
+// and the speakers open early: once a visitor has clicked anything, is near the guitar and isn't scrolling (opening them can freeze the page for a moment)
+let ready,near=false,moved=0;const outNow=()=>ac.getOutputTimestamp?.().contextTime??ac.currentTime;
+const sound=()=>{try{ac??=new(window.AudioContext||webkitAudioContext)();if(ac.state!=='running'||!ready){const from=outNow();ready=ac.resume().then(()=>new Promise(ok=>{const t0=performance.now(),look=()=>outNow()>from||performance.now()-t0>2500?ok():setTimeout(look,10);look()}))}return ready}catch{}};
+const warm=()=>{if(!near||ac?.state==='running')return;if(navigator.userActivation?.hasBeenActive&&performance.now()-moved>250)sound();else setTimeout(warm,300)};
+addEventListener('scroll',()=>{moved=performance.now()},{passive:true});
+const nearYard=new IntersectionObserver(([e])=>{near=e.isIntersecting;near?warm():ac?.suspend()},{rootMargin:'100% 0px'});nearYard.observe($('#yard'));
+act('#gtr',()=>{const s=$('#str');s.classList.remove('twang');void s.getBoundingClientRect();s.classList.add('twang');sound()?.then(()=>CH[ch++%4].forEach((f,i)=>pluck(f,ac.currentTime+.02+i*.035)));rover.brief('Guitar')});
+for(const e of['pointerenter','pointerdown','focus'])$('#gtr').addEventListener(e,sound);
 act('#sunG',()=>{const d=$('#yard').classList.toggle('dusk');$('#scap').textContent=d?'bring it back':'flip to dusk';rover.brief('Ta-da')});
 
 /* volleyball: three bumps, then a spike */
@@ -993,6 +1089,8 @@ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;squish(b)
 const rv=$('#rover');rv.innerHTML='<svg viewBox="0 10 200 226"></svg>';
 /* ---------- my photos ---------- */
 const snapHTML=q=>`<span class="ph">${q.src?`<img src="${esc(q.src)}" alt="${esc(q.alt)}" loading="lazy">`:''}</span>`,pola=q=>`<figure class="pola ${q.shape==='portrait'?'tall':'wide'}">${snapHTML(q)}<figcaption>${esc(q.cap)}</figcaption></figure>`;
+for(const k of['strip','bench','music','field']){const got=[...(STORIES['@'+k]?.ph||[])];for(const q of MY_PHOTOS[k]){const i=k==='strip'?0:got.findIndex(p=>(p.h>p.w)===(q.shape==='portrait'));if(got[i]){const[p]=got.splice(i,1);Object.assign(q,{src:p.src,alt:p.cap,cap:p.cap})}}}
+if(STORIES['@strip']?.one)MY_PHOTOS.stripCaption=STORIES['@strip'].one;
 $('#myStrip').innerHTML=MY_PHOTOS.strip.map(snapHTML).join('')+`<span class="cp1">${esc(MY_PHOTOS.stripCaption)}</span>`;
 // the strip coming forward slides out and back over the top; the other one just makes room
 function shuffle(mine){const a=$('#myStrip'),b=$('#strip');if((a.getAttribute('aria-pressed')==='true')===mine)return;
@@ -1002,6 +1100,13 @@ function shuffle(mine){const a=$('#myStrip'),b=$('#strip');if((a.getAttribute('a
  else{go(b,was[1],'rotate(1.5deg)','translateX(-34px) rotate(-3deg)',1,3);go(a,was[0],a.matches(':hover')?'translateX(12px) rotate(7deg)':'rotate(6deg)','translateX(34px) rotate(8deg)',2,0)}}
 $('#myStrip').onclick=e=>shuffle(e.currentTarget.getAttribute('aria-pressed')!=='true');
 $('#strip').addEventListener('click',()=>shuffle(false),true);
+$('#pile').innerHTML=MY_PHOTOS.music.map((q,i,l)=>`<button class="pola ${q.shape==='portrait'?'tall':'wide'}" style="z-index:${l.length-i}" aria-pressed="${!i}" aria-label="${esc(q.alt||'Concert photo')}. Press to flip through the photos">${snapHTML(q)}<span class="cp1">${esc(q.cap)}</span></button>`).join('');
+// same move as the photo strips: the next one slides out and comes back on top while the others make room.
+// Pressing the front photo goes to the next in order; pressing one behind brings that one forward
+$('#pile').onclick=e=>{const hit=e.target.closest('.pola');if(!hit)return;const all=[...$('#pile').children],n=all.length,front=all.findIndex(p=>p.getAttribute('aria-pressed')==='true'),to=all[front]===hit?(front+1)%n:all.indexOf(hit);
+ const side=[1,-1,1][to],o={duration:460,easing:'cubic-bezier(.4,0,.2,1)'};
+ all.forEach((p,i)=>{const z0=+p.style.zIndex,z1=n-(i-to+n)%n,deg=[2,-5,5][i],mid=i===to?`translateX(${side*76}px) rotate(${deg+side*3}deg)`:`translateX(${-side*10}px) rotate(${deg-side*2}deg)`;
+  p.style.zIndex=z1;p.setAttribute('aria-pressed',i===to);if(!still)p.animate([{zIndex:z0},{transform:mid,zIndex:z0,offset:.45},{transform:mid,zIndex:z1,offset:.46},{zIndex:z1}],o)})};
 $('#wall').innerHTML=MY_PHOTOS.bench.map(pola).join('');
 $('#yard .yin').insertAdjacentHTML('beforeend',`<div class="field">${MY_PHOTOS.field.map(pola).join('')}</div>`);
 

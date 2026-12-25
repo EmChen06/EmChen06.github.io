@@ -1,6 +1,6 @@
 """Build the site. Run: py build.py
 
-1. Reads your stories from writing/experience.md and writing/projects.md
+1. Reads your stories from writing/experience.md and writing/projects.md, and your own photos from writing/photos.md
 2. Makes web-sized copies of the photos they use, in photos/ (location data removed)
 3. Puts both into emilee-chen.html, then wraps that into index.html
 """
@@ -96,15 +96,39 @@ def read_stories(page):
     return stories
 
 
+SPOTS = {"photo strip": "@strip", "projects": "@bench", "music": "@music", "field": "@field"}
+
+
+def read_photos():
+    """writing/photos.md: the photo strip and the polaroids around the page."""
+    f, spots = here / "writing" / "photos.md", {}
+    if not f.exists():
+        return spots
+    text = re.sub(r"<!--.*?-->", "", f.read_text(encoding="utf-8-sig"), flags=re.S)
+    for part in re.split(r"^# +", text, flags=re.M)[1:]:
+        title, _, body = part.partition("\n")
+        spot = SPOTS.get(title.strip().lower())
+        if not spot:
+            notes.append(f'photos.md: "# {title.strip()}" isn\'t one of the photo spots, so it was skipped.')
+            continue
+        pics = [{"cap": c.strip(), "file": re.split(r"[\\/]", p.strip())[-1].replace("%20", " "), "max": 700}
+                for c, p in re.findall(r"(?m)^\s*!\[([^\]]*)\]\((.*)\)\s*$", body) if p.strip()]
+        caption = re.search(r"(?mi)^caption:[ \t]*(.*)$", body)
+        spots[spot] = {"one": caption[1].strip() if caption else "", "html": "", "ph": pics, "emoji": []}
+        if "\u2014" in spots[spot]["one"] + "".join(p["cap"] for p in pics):
+            notes.append(f"photos.md: {title.strip()} has a long dash (\u2014). You keep those off the site.")
+    return spots
+
+
 # Windows' own image tools, so nothing needs installing. Redrawing drops location and other hidden data.
 SHRINK = r"""
 $ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Drawing
 $jpg=[Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
 $q=New-Object Drawing.Imaging.EncoderParameters 1; $q.Param[0]=New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality),([long]84)
-foreach($job in $env:PHOTO_JOBS -split '\|'){ $src,$dst=$job -split '\*'
+foreach($job in $env:PHOTO_JOBS -split '\|'){ $src,$dst,$most=$job -split '\*'
  try { $i=[Drawing.Image]::FromFile($src)
   if($i.PropertyIdList -contains 274){ $o=[int]$i.GetPropertyItem(274).Value[0]; $turn=@{3='Rotate180FlipNone';6='Rotate90FlipNone';8='Rotate270FlipNone'}[$o]; if($turn){$i.RotateFlip($turn)} }
-  $k=[Math]::Min(1.0,1600/[Math]::Max($i.Width,$i.Height)); $w=[int]($i.Width*$k); $h=[int]($i.Height*$k)
+  $k=[Math]::Min(1.0,[int]$most/[Math]::Max($i.Width,$i.Height)); $w=[int]($i.Width*$k); $h=[int]($i.Height*$k)
   $b=New-Object Drawing.Bitmap $w,$h; $g=[Drawing.Graphics]::FromImage($b); $g.Clear([Drawing.Color]::White); $g.InterpolationMode='HighQualityBicubic'; $g.PixelOffsetMode='HighQuality'
   $g.DrawImage($i,(New-Object Drawing.Rectangle 0,0,$w,$h)); $b.Save($dst,$jpg,$q); $g.Dispose(); $b.Dispose(); $i.Dispose(); "$w $h" } catch { 'bad' } }
 """
@@ -125,15 +149,15 @@ def video_size(src):
 
 def add_photos(stories):
     originals = {p.name.lower(): p for p in (here / "writing" / "photos").glob("*") if p.is_file()}
-    names, taken = {}, set()  # original -> web name
+    names, taken, most = {}, set(), {}  # original -> web name, and its longest side
     for story in stories.values():
         for group, pic in [(g, p) for g in ("ph", "emoji") for p in list(story[g])]:
             src = originals.get(pic["file"].lower())
             stray = here / "photos" / pic["file"]
             if not src and pic["file"] and stray.is_file():  # put straight into photos/: keep the original with the others
                 src = originals[pic["file"].lower()] = here / "writing" / "photos" / pic["file"]
-                shutil.copy2(stray, src)
-                notes.append(f"Copied {pic['file']} into writing/photos, where originals go.")
+                shutil.move(stray, src)  # it may hold your location, so it can't stay in the public folder
+                notes.append(f"Moved {pic['file']} into writing/photos, where originals go.")
             if src and src.suffix.lower() == ".mp4" and group == "ph":
                 size = video_size(src)
                 if size:
@@ -157,10 +181,11 @@ def add_photos(stories):
                 names[src] = slug
                 taken.add(slug)
             pic["src"] = f"photos/{names[src]}.jpg"
+            most[src] = max(most.get(src, 0), pic.pop("max", 1600))
     if names:
         (here / "photos").mkdir(exist_ok=True)
         # | and * can't appear in Windows file names, so they are safe separators
-        jobs = "|".join(f"{s}*{here / 'photos' / (n + '.jpg')}" for s, n in names.items())
+        jobs = "|".join(f"{s}*{here / 'photos' / (n + '.jpg')}*{most[s]}" for s, n in names.items())
         run = subprocess.run(["powershell", "-NoProfile", "-Command", SHRINK], env={**os.environ, "PHOTO_JOBS": jobs}, capture_output=True, text=True)
         sizes = run.stdout.split("\n")[:len(names)]
         if run.returncode or len(run.stdout.split("\n")) <= len(names):
@@ -188,12 +213,12 @@ def add_photos(stories):
             story[key] = re.sub("\x01(\\d+)\x01", show, story[key])
     for f in (here / "photos").glob("*"):
         if f"photos/{f.name}" not in kept:
-            notes.append(f"photos/{f.name} isn't used by a story. If you don't want it public, delete it.")
+            notes.append(f"photos/{f.name} isn't used on the page. If you don't want it public, move or delete it (originals can hold your location).")
 
 
 sys.stdout.reconfigure(encoding="utf-8")
 page = page_file.read_text(encoding="utf-8")
-stories = read_stories(page)
+stories = {**read_stories(page), **read_photos()}
 add_photos(stories)
 data = json.dumps(stories, ensure_ascii=False, indent=1).replace("</", "<\\/")
 page, n = re.subn(r"(/\* STORIES START.*?\*/\n).*?(\n/\* STORIES END \*/)", lambda m: f"{m[1]}const STORIES={data};{m[2]}", page, flags=re.S)
