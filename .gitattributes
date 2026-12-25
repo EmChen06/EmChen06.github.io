@@ -1,0 +1,2 @@
+# the pre-push hook only runs with Unix line endings
+.githooks/* text eol=lf

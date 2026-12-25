@@ -3,6 +3,8 @@
 1. Reads your stories from writing/experience.md and writing/projects.md, and your own photos from writing/photos.md
 2. Makes web-sized copies of the photos they use, in photos/ (location data removed)
 3. Puts both into emilee-chen.html, then wraps that into index.html
+
+py build.py --check changes nothing. It fails if the page is behind your latest edits, using the photos already in photos/.
 """
 import json, os, re, shutil, subprocess, sys
 from html import escape
@@ -10,6 +12,7 @@ from pathlib import Path
 
 here = Path(__file__).parent
 page_file = here / "emilee-chen.html"
+CHECK = "--check" in sys.argv
 notes = []  # things to tell the person at the end
 
 
@@ -147,23 +150,43 @@ def video_size(src):
     return int.from_bytes(data[at + 28:at + 30], "big"), int.from_bytes(data[at + 30:at + 32], "big")
 
 
+def jpeg_size(f):
+    """Width and height of a JPG as "w h", like the resizing step prints."""
+    data, at = f.read_bytes(), 2
+    while at + 9 < len(data):
+        kind = data[at + 1]
+        if 0xC0 <= kind <= 0xCF and kind not in (0xC4, 0xC8, 0xCC):
+            return f"{int.from_bytes(data[at + 7:at + 9], 'big')} {int.from_bytes(data[at + 5:at + 7], 'big')}"
+        at += 2 + int.from_bytes(data[at + 2:at + 4], "big")
+    return "bad"
+
+
+def web_name(file):
+    return re.sub(r"[^a-z0-9]+", "-", Path(file).stem.lower()).strip("-")
+
+
 def add_photos(stories):
     originals = {p.name.lower(): p for p in (here / "writing" / "photos").glob("*") if p.is_file()}
+    if CHECK:  # the originals are private, so go by the web copies
+        web = {p.name for p in (here / "photos").glob("*")}
+        files = {p["file"] for s in stories.values() for p in s["ph"] + s["emoji"]}
+        originals = {f.lower(): Path(f) for f in files if web_name(f) + (".mp4" if f.lower().endswith(".mp4") else ".jpg") in web}
     names, taken, most = {}, set(), {}  # original -> web name, and its longest side
     for story in stories.values():
         for group, pic in [(g, p) for g in ("ph", "emoji") for p in list(story[g])]:
             src = originals.get(pic["file"].lower())
             stray = here / "photos" / pic["file"]
-            if not src and pic["file"] and stray.is_file():  # put straight into photos/: keep the original with the others
+            if not CHECK and not src and pic["file"] and stray.is_file():  # put straight into photos/: keep the original with the others
                 src = originals[pic["file"].lower()] = here / "writing" / "photos" / pic["file"]
                 shutil.move(stray, src)  # it may hold your location, so it can't stay in the public folder
                 notes.append(f"Moved {pic['file']} into writing/photos, where originals go.")
             if src and src.suffix.lower() == ".mp4" and group == "ph":
-                size = video_size(src)
+                web = web_name(src.name) + ".mp4"
+                size = video_size(here / "photos" / web if CHECK else src)
                 if size:
-                    (here / "photos").mkdir(exist_ok=True)
-                    web = re.sub(r"[^a-z0-9]+", "-", src.stem.lower()).strip("-") + ".mp4"
-                    shutil.copyfile(src, here / "photos" / web)
+                    if not CHECK:
+                        (here / "photos").mkdir(exist_ok=True)
+                        shutil.copyfile(src, here / "photos" / web)
                     del pic["file"]
                     pic.update(src=f"photos/{web}", w=size[0], h=size[1])
                 else:
@@ -174,7 +197,7 @@ def add_photos(stories):
                 story[group].remove(pic) if group == "ph" else pic.update(src="")
                 continue
             if src not in names:
-                slug = base = re.sub(r"[^a-z0-9]+", "-", src.stem.lower()).strip("-") or "photo"
+                slug = base = web_name(src.name) or "photo"
                 n = 2
                 while slug in taken:
                     slug, n = f"{base}-{n}", n + 1
@@ -186,10 +209,13 @@ def add_photos(stories):
         (here / "photos").mkdir(exist_ok=True)
         # | and * can't appear in Windows file names, so they are safe separators
         jobs = "|".join(f"{s}*{here / 'photos' / (n + '.jpg')}*{most[s]}" for s, n in names.items())
-        run = subprocess.run(["powershell", "-NoProfile", "-Command", SHRINK], env={**os.environ, "PHOTO_JOBS": jobs}, capture_output=True, text=True)
-        sizes = run.stdout.split("\n")[:len(names)]
-        if run.returncode or len(run.stdout.split("\n")) <= len(names):
-            sys.exit("Couldn't prepare the photos, so the page was not changed.\n" + run.stderr)
+        if CHECK:
+            sizes = [jpeg_size(here / "photos" / (n + ".jpg")) for n in names.values()]
+        else:
+            run = subprocess.run(["powershell", "-NoProfile", "-Command", SHRINK], env={**os.environ, "PHOTO_JOBS": jobs}, capture_output=True, text=True)
+            sizes = run.stdout.split("\n")[:len(names)]
+            if run.returncode or len(run.stdout.split("\n")) <= len(names):
+                sys.exit("Couldn't prepare the photos, so the page was not changed.\n" + run.stderr)
         size = {f"photos/{n}.jpg": z.strip() for n, z in zip(names.values(), sizes)}
         for story in stories.values():
             for pic in story["emoji"]:
@@ -217,13 +243,14 @@ def add_photos(stories):
 
 
 sys.stdout.reconfigure(encoding="utf-8")
-page = page_file.read_text(encoding="utf-8")
+page = before = page_file.read_text(encoding="utf-8")
 stories = {**read_stories(page), **read_photos()}
 add_photos(stories)
 data = json.dumps(stories, ensure_ascii=False, indent=1).replace("</", "<\\/")
 page, n = re.subn(r"(/\* STORIES START.*?\*/\n).*?(\n/\* STORIES END \*/)", lambda m: f"{m[1]}const STORIES={data};{m[2]}", page, flags=re.S)
 assert n == 1, "The STORIES block is missing from emilee-chen.html"
-page_file.write_text(page, encoding="utf-8")
+if not CHECK:
+    page_file.write_text(page, encoding="utf-8")
 
 head, sep, body = page.partition("</style>")
 assert sep, "no </style> found in emilee-chen.html"
@@ -246,7 +273,7 @@ SHARE = f"""<meta name="description" content="{ABOUT}">
 <meta property="og:image:alt" content="Hey, I'm Emilee. A small white robot waves from inside a purple photobooth.">
 <meta name="twitter:card" content="summary_large_image">"""
 
-(here / "index.html").write_text(f"""<!doctype html>
+built = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -259,7 +286,13 @@ SHARE = f"""<meta name="description" content="{ABOUT}">
 {body.strip()}
 </body>
 </html>
-""", encoding="utf-8")
+"""
+if CHECK:
+    if page != before or built != (here / "index.html").read_text(encoding="utf-8"):
+        sys.exit("The page is behind your latest edits. Run  py build.py  and commit the result.")
+    print("The page is up to date.")
+    sys.exit()
+(here / "index.html").write_text(built, encoding="utf-8")
 
 print("Wrote index.html. Stories in: " + (", ".join(k for k, v in stories.items() if v["html"]) or "none yet"))
 for note in notes:

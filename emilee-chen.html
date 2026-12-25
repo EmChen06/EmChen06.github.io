@@ -276,7 +276,13 @@ h1,.name{font-weight:800;letter-spacing:-.045em}h1{line-height:1.08}.name i{font
 .note{position:relative;background:var(--lilac);padding:24px 12px 8px;min-height:124px;display:flex;flex-direction:column;justify-content:space-between;font:400 var(--p1)/var(--lh2) var(--pen);transform:rotate(-1.6deg);overflow-wrap:anywhere;box-shadow:5px 6px 0 rgba(21,18,58,.13)}
 .note:nth-child(even){transform:rotate(1.8deg);background:var(--haze)}.note:nth-child(3n){background:var(--pale)}
 .note small{font:400 var(--t1)/var(--lh) var(--body);color:var(--soft);margin-top:12px}
-.rx{position:absolute;right:8px;bottom:8px;display:flex;gap:2px;border-radius:99px}.rx button{all:unset;box-sizing:border-box;cursor:pointer;min-width:30px;height:30px;border-radius:99px;display:grid;place-items:center;font:var(--t3)/var(--lh) var(--body);transition:transform var(--base) var(--spring)}.rx button:hover{background:var(--lilac)}.rx button[aria-pressed=true]{background:#fff}.rx .add{font-weight:700;color:var(--press);background:rgba(255,255,255,.6)}.rx:not(.open) button:not(.add){min-width:24px}.note:not(.mine) small{max-width:calc(100% - 96px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rx .n{align-self:center;padding:0 4px;font:600 var(--t2)/1 var(--body);color:var(--ink)}.rx.open{background:#fff;padding:2px;box-shadow:0 0 0 2px var(--purple)}.rx.open button[aria-pressed=true]{background:var(--lilac)}.rx button:focus-visible{outline:2.5px solid var(--purple)}
+.rx{position:absolute;right:8px;bottom:8px;display:flex;gap:2px;border-radius:99px}.rx button{all:unset;box-sizing:border-box;cursor:pointer;min-width:30px;height:30px;border-radius:99px;display:grid;place-items:center;font:var(--t3)/var(--lh) var(--body);transition:transform var(--base) var(--spring)}.rx button:hover{background:var(--lilac)}.rx button[aria-pressed=true]{background:#fff}.rx .add{font-weight:700;color:var(--press);background:rgba(255,255,255,.6)}.rx>button{min-width:24px}.note:not(.mine) small{max-width:calc(100% - 96px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rx .n{align-self:center;padding:0 4px;font:600 var(--t2)/1 var(--body);color:var(--ink)}.rx button:focus-visible{outline:2.5px solid var(--purple)}
+.more{position:relative;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.note:has(.more.open,.more.tip){z-index:5}.more.open .add{background:#fff}
+/* the emojis grow up out of the +. The padding joins the two, so the mouse never leaves on the way */
+.pick{position:absolute;left:50%;bottom:100%;margin-left:-23px;width:46px;padding-bottom:6px;visibility:hidden;opacity:0;transform:scale(.6);transform-origin:50% 100%;transition:transform var(--fast) var(--ease),opacity var(--fast) var(--ease),visibility 0s var(--fast)}
+.more.open .pick{visibility:visible;opacity:1;transform:none;transition-delay:0s}.pick.down{bottom:auto;top:100%;padding:6px 0 0;transform-origin:50% 0}
+.pick>div{display:grid;gap:2px;padding:4px;background:#fff;border-radius:99px;box-shadow:0 0 0 2px var(--purple)}.rx .pick button{width:38px;height:36px}.rx .pick button[aria-pressed=true]{background:var(--lilac)}.rx .pick button.on{background:var(--lilac);transform:scale(1.25)}
+.more::after{content:"hold and slide";position:absolute;right:0;bottom:calc(100% + 6px);padding:2px 10px;white-space:nowrap;background:var(--deep);color:#fff;border-radius:99px;font:400 var(--p1)/var(--lh2) var(--pen);opacity:0;pointer-events:none;transition:opacity var(--fast) var(--ease)}.more.tip::after{opacity:1}
 .note::before{content:"";position:absolute;left:50%;top:-12px;width:24px;height:30px;margin-left:-12px;border-radius:12px 12px 0 0;background:var(--purple);box-shadow:inset 5px 5px 0 -1px var(--violet),-5px 19px 0 -10px var(--metal),5px 19px 0 -10px var(--metal)}
 .note.mine{background:#fff;outline:2.5px dashed var(--purple);outline-offset:-3px}
 /* a sent idea: pinned for real, so no dashes. While it flies over, its spot waits empty */
@@ -308,9 +314,9 @@ h1,.name{font-weight:800;letter-spacing:-.045em}h1{line-height:1.08}.name i{font
  .mc{padding:16px}.mc-top{grid-template-columns:72px minmax(0,1fr) 40px;gap:12px}.mc-pic{height:64px}.mc-pic svg{height:48px}
  .spec div{grid-template-columns:92px minmax(0,1fr);gap:12px}.card{padding:8px;border-radius:var(--r2)}
  .notes{grid-template-columns:1fr 1fr;column-gap:16px}
- .rx:not(.open) button:nth-child(2):not(.add){display:none}.note:not(.mine) small{max-width:calc(100% - 72px)}
- /* six notes make three rows here, so the channel moves to the gap under the second row */
- .notes:has(.note:nth-child(5)){background-position:50% calc(66.667% + 2.3px),50% calc(66.667% + 4.3px),0 0}
+ .rx>button:nth-child(2){display:none}.note:not(.mine) small{max-width:calc(100% - 72px)}
+ /* phones show the top three ideas and the visitor's own, so the board stays two rows */
+ .note:nth-child(n+4):not(.mine){display:none}
  .shoot .tact{padding-inline:8px;font-size:var(--t2)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -872,7 +878,7 @@ function open(id,src){
  pv.className=job?'mini':'';pv.innerHTML=(job?jobCard:projectPage)(p,STORIES[id]);
  // the page behind a small card is still visible, so keep the scrollbar's space or everything shifts sideways
  root.scrollbarGutter=job?'stable':'';root.background=job?'var(--deep)':'';root.overflow='hidden';
- if(!pv.open)pv.showModal();pv.scrollTop=0;
+ if(!pv.open){mouseIn=mouse;pv.showModal()}pv.scrollTop=0;
  if(still)return;
  const r=src.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
  if(job){const b=pv.getBoundingClientRect();
@@ -882,7 +888,9 @@ function open(id,src){
  pv.animate([{clipPath:`circle(${r.width/2}px at ${cx}px ${cy}px)`},{clipPath:`circle(${R}px at ${cx}px ${cy}px)`}],{duration:600,easing:EASE});
  t.animate([{transform:`translate(${cx-x-w/2}px,${cy-y-h/2}px) scale(${r.width/w})`,transformOrigin:'center'},{transform:'none',transformOrigin:'center'}],{duration:600,easing:EASE});
 }
-function shut(){if(!pv.open)return;const root=document.documentElement.style,done=()=>{pv.close();pv.getAnimations({subtree:true}).forEach(a=>a.cancel());root.overflow=root.scrollbarGutter=root.background='';const b=from?.closest?.('.item,.lane')||$('#more');b?.focus({preventScroll:true})};
+// opened with the keyboard: give the focus back. Opened with the mouse: let go of it, or space would open it again instead of bumping the ball
+let mouse=false,mouseIn=false;addEventListener('pointerdown',()=>mouse=true,true);addEventListener('keydown',()=>mouse=false,true);
+function shut(){if(!pv.open)return;const root=document.documentElement.style,done=()=>{pv.close();pv.getAnimations({subtree:true}).forEach(a=>a.cancel());root.overflow=root.scrollbarGutter=root.background='';const b=from?.closest?.('.item,.lane')||$('#more');if(mouseIn)document.activeElement?.blur();else b?.focus({preventScroll:true})};
  if(still)return done();
  if(pv.className){pv.animate([{opacity:0}],{duration:160,fill:'forwards',pseudoElement:'::backdrop'});pv.animate([{transform:'scale(.94)',opacity:0}],{duration:160,easing:'ease-in',fill:'forwards'}).onfinish=done;return}
  if(!from?.isConnected)return done();const r=from.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
@@ -1007,12 +1015,30 @@ const visitor=()=>{if(!me){me=[...crypto.getRandomValues(new Uint8Array(16))].ma
 const send=async(path,data)=>{const q=await fetch(IDEAS_API+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...data,visitor:visitor()})});return{status:q.status,...await q.json()}};
 const note=(q,own)=>{const n=document.createElement('div'),p=document.createElement('span'),s=document.createElement('small');n.className='note'+(own?' mine':'');p.textContent=q.t;s.textContent=q.by;n.append(p,s);if(own)return n;
  const k=q.id?'#'+q.id:q.t,w=document.createElement('div'),got=()=>mineR[k]||[],c=q.c||EMO.map(e=>+got().includes(e));w.className='rx';
- const flip=(e,on)=>{mineR[k]=on?[...got(),e]:got().filter(x=>x!==e);c[EMO.indexOf(e)]=Math.max(0,c[EMO.indexOf(e)]+(on?1:-1));keep('ohmie-reactions',mineR);draw(false)};
+ const flip=(e,on)=>{mineR[k]=on?[...got(),e]:got().filter(x=>x!==e);c[EMO.indexOf(e)]=Math.max(0,c[EMO.indexOf(e)]+(on?1:-1));keep('ohmie-reactions',mineR);draw()};
  const btn=e=>{const b=document.createElement('button');b.type='button';b.textContent=e;b.setAttribute('aria-pressed',got().includes(e));b.setAttribute('aria-label','React with '+e);
   b.onclick=async()=>{const on=!got().includes(e);flip(e,on);if(!q.id)return;try{if((await send('/react',{id:q.id,emoji:EMO.indexOf(e),on})).status!==200)throw 0}catch{flip(e,!on)}};return b};
- const draw=open=>{const top=EMO.filter((e,i)=>c[i]>0).sort((a,b)=>got().includes(b)-got().includes(a)||c[EMO.indexOf(b)]-c[EMO.indexOf(a)]),sum=c.reduce((a,b)=>a+b,0);w.replaceChildren(...(open?EMO:top.slice(0,2)).map(btn));
-  if(!open){if(sum>1){const t=document.createElement('span');t.className='n';t.textContent=sum;t.title=sum+' reactions';w.append(t)}const a=document.createElement('button');a.type='button';a.className='add';a.textContent='+';a.setAttribute('aria-label','Add a reaction');a.onclick=()=>{draw(true);w.firstChild.focus()};w.append(a)}w.classList.toggle('open',!!open)};draw(false);
- w.addEventListener('focusout',e=>{if(w.classList.contains('open')&&e.relatedTarget&&!w.contains(e.relatedTarget))draw(false)});n.append(w);return n};
+ const more=document.createElement('div'),add=document.createElement('button'),pick=document.createElement('div'),col=document.createElement('div');more.className='more';pick.className='pick';pick.append(col);
+ add.type='button';add.className='add';add.textContent='+';add.setAttribute('aria-label','Add a reaction');more.append(pick,add);
+ const draw=()=>{const top=EMO.filter((e,i)=>c[i]>0).sort((a,b)=>got().includes(b)-got().includes(a)||c[EMO.indexOf(b)]-c[EMO.indexOf(a)]),sum=c.reduce((a,b)=>a+b,0);
+  w.querySelectorAll(':scope>:not(.more)').forEach(x=>x.remove());more.before(...top.slice(0,2).map(btn));if(sum>1){const t=document.createElement('span');t.className='n';t.textContent=sum;t.title=sum+' reactions';more.before(t)}
+  col.replaceChildren(...EMO.map(btn))};
+ const show=on=>{if(on)pick.classList.toggle('down',add.getBoundingClientRect().top<270);more.classList.toggle('open',on);add.setAttribute('aria-expanded',on)};
+ w.append(more);draw();show(false);
+ // mouse: open only while it is over the + or the emojis
+ more.onpointerenter=e=>{if(e.pointerType==='mouse')show(true)};more.onpointerleave=e=>{if(e.pointerType==='mouse')show(false)};
+ // touch: hold the +, slide to an emoji, let go. Letting go anywhere else just closes it
+ let held=0,on=null;const over=e=>[...col.children].find(b=>{const r=b.getBoundingClientRect();return e.clientX>r.left-24&&e.clientX<r.right+24&&e.clientY>=r.top-1&&e.clientY<=r.bottom+1});
+ const mark=b=>{if(b===on)return;on?.classList.remove('on');b?.classList.add('on');on=b};
+ add.onpointerdown=e=>{if(e.pointerType==='mouse')return;held=performance.now();more.classList.remove('tip');show(true)};
+ add.onpointermove=e=>{if(held)mark(over(e))};
+ add.onpointerup=e=>{if(!held)return;const b=over(e),quick=performance.now()-held<300;held=0;mark(null);show(false);if(b)b.onclick();else if(quick){more.classList.add('tip');setTimeout(()=>more.classList.remove('tip'),1600)}};
+ add.onpointercancel=()=>{held=0;mark(null);show(false)};add.oncontextmenu=e=>e.preventDefault();
+ // keyboard: Enter opens it, arrows move, Escape closes
+ add.onclick=e=>{if(e.detail)return;show(!more.classList.contains('open'));if(more.classList.contains('open'))col.lastChild.focus()};
+ more.onkeydown=e=>{const all=[...col.children],i=all.indexOf(document.activeElement),d={ArrowUp:-1,ArrowDown:1}[e.key];if(e.key==='Escape'&&more.classList.contains('open')){show(false);add.focus()}else if(d&&i>=0){e.preventDefault();all[(i+d+all.length)%all.length].focus()}};
+ more.addEventListener('focusout',e=>{if(e.relatedTarget&&!more.contains(e.relatedTarget))show(false)});
+ col.addEventListener('click',e=>{show(false);if(!e.detail)add.focus()});n.append(w);return n};
 const mine=note({t:'yours goes here',by:''},1),pinUp=list=>$('#notes').replaceChildren(...list.map(q=>note(q)),mine);pinUp(IDEAS);
 const draft=()=>{mine.classList.remove('set');mine.firstChild.textContent=$('#ideaT').value.trim()||'yours goes here';mine.lastChild.textContent=$('#ideaN').value.trim()};$('#ideaF').oninput=draft;
 // the idea leaves the form as a paper note, lands in its spot, and the LED drops in and blinks
